@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login — VeloxProfits</title>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <link rel="stylesheet" href="../assets/css/admin.css"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ef4444'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='14' fill='white'>ADM</text></svg>"/>
+</head>
+<body class="admin-auth-body">
+
+<!-- GLOWS -->
+<div class="admin-glow admin-glow-1"></div>
+<div class="admin-glow admin-glow-2"></div>
+
+<!-- LOGIN CARD -->
+<div class="admin-card">
+  <div class="admin-card-header">
+    <a href="../index.html" class="admin-brand">
+      <div class="admin-brand-icon">V</div>
+      <span class="admin-brand-text">Velox<span>Profits</span></span>
+    </a>
+
+    <div class="admin-shield">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" width="24" height="24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    </div>
+
+    <h1 class="admin-title">Admin Access</h1>
+    <p class="admin-subtitle">Restricted area — authorised personnel only</p>
+  </div>
+
+  <form class="admin-form" id="adminLoginForm" novalidate>
+
+    <div>
+      <label class="admin-form-label" for="adminEmail">Admin Email</label>
+      <div class="admin-input-wrap">
+        <span class="admin-input-icon">✉</span>
+        <input class="admin-input" type="email" id="adminEmail" placeholder="admin@veloxprofits.com" autocomplete="email" required/>
+      </div>
+      <span class="form-error" id="emailErr"></span>
+    </div>
+
+    <div>
+      <label class="admin-form-label" for="adminPassword">Password</label>
+      <div class="admin-input-wrap">
+        <span class="admin-input-icon">🔒</span>
+        <input class="admin-input" type="password" id="adminPassword" placeholder="••••••••" autocomplete="current-password" style="padding-right:42px;" required/>
+        <button type="button" class="admin-pw-toggle" id="pwToggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <span class="form-error" id="passwordErr"></span>
+    </div>
+
+  
+
+    <div class="admin-security-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" width="14" height="14" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      All login attempts are logged and monitored. Unauthorised access is strictly prohibited.
+    </div>
+
+    <div style="text-align:right; margin-top:-4px;">
+      <a href="forgot-password.html" style="font-size:0.75rem; color:#64748b; text-decoration:none;">Forgot password?</a>
+    </div>
+
+    <button type="submit" class="btn-admin-submit" id="loginBtn">
+      <span id="loginBtnText">Sign In to Admin</span>
+      <span id="loginSpinner" class="btn-spinner" style="display:none;"></span>
+    </button>
+  </form>
+
+  <div class="admin-footer">
+    <a href="../index.html">← Back to main site</a>
+    &nbsp;·&nbsp;
+    <a href="../login.html">User login</a>
+  </div>
+</div>
+
+<!-- Floating coins via main.js (not dash-body/admin-body, so they show) -->
+<script src="../assets/js/main.js"></script>
+<script>
+  // Password toggle
+  document.getElementById('pwToggle').addEventListener('click', function() {
+    var inp = document.getElementById('adminPassword');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+
+  // Form submit
+  document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var email    = document.getElementById('adminEmail').value.trim();
+    var password = document.getElementById('adminPassword').value;
+    var otp      = document.getElementById('adminOtp').value.trim();
+    var valid    = true;
+
+    document.getElementById('emailErr').textContent    = '';
+    document.getElementById('passwordErr').textContent = '';
+    document.getElementById('otpErr').textContent      = '';
+
+    if (!email || !/\S+@\S+\.\S+/.test(email)) {
+      document.getElementById('emailErr').textContent = 'Enter a valid email address.';
+      valid = false;
+    }
+    if (!password || password.length < 6) {
+      document.getElementById('passwordErr').textContent = 'Password is required.';
+      valid = false;
+    }
+    if (!otp || !/^\d{6}$/.test(otp)) {
+      document.getElementById('otpErr').textContent = 'Enter your 6-digit access code.';
+      valid = false;
+    }
+    if (!valid) return;
+
+    var btn  = document.getElementById('loginBtn');
+    var txt  = document.getElementById('loginBtnText');
+    var spin = document.getElementById('loginSpinner');
+    btn.disabled = true;
+    txt.textContent = 'Authenticating…';
+    spin.style.display = 'inline-block';
+
+    setTimeout(function() {
+      window.location.href = 'index.html';
+    }, 1800);
+  });
+</script>
+</body>
+</html>

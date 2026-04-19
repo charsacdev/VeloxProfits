@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VeloxProfits — Premium Investment Platform</title>
+  <meta name="description" content="VeloxProfits offers industry-leading investment plans with daily returns. Secure, transparent, and built for serious investors."/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f0b429'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='18' fill='%23030712'>V</text></svg>"/>
+</head>
+<body>
+
+<!-- ══════════════════════ NAVBAR ══════════════════════ -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">V</div>
+      <span class="nav-logo-text">Velox<span>Profits</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="start.html">Plans</a>
+      <a href="affiliate.html">Affiliate</a>
+      <a href="faq.html">FAQ</a>
+      <a href="support.html">Support</a>
+      <a href="rules.html">Rules</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+      <a href="start.html" class="btn btn-gold btn-sm">Get Started</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu">
+  <a href="index.html" class="active">Home</a>
+  <a href="about.html">About</a>
+  <a href="start.html">Investment Plans</a>
+  <a href="affiliate.html">Affiliate Program</a>
+  <a href="faq.html">FAQ</a>
+  <a href="support.html">Support</a>
+  <a href="rules.html">Rules</a>
+  <div class="mobile-actions">
+    <a href="login.html" class="btn btn-ghost">Sign In</a>
+    <a href="start.html" class="btn btn-gold">Get Started →</a>
+  </div>
+</div>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section class="hero">
+
+  <!-- Background -->
+  <div class="hero-bg">
+    <!-- Floating particles -->
+    <div class="hero-particles">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+  </div>
+
+  <!-- City skyline (full-width SVG at the bottom) -->
+  <div class="hero-city">
+    <svg viewBox="0 0 1440 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#030712" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#050a18" stop-opacity="1"/>
+        </linearGradient>
+        <filter id="bldGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Back-layer buildings (faintest, furthest) -->
+      <g fill="#10213d" opacity="0.55">
+        <rect x="175" y="55"  width="80"  height="225"/>
+        <rect x="195" y="38"  width="12"  height="17"/><!-- antenna -->
+        <rect x="448" y="28"  width="95"  height="252"/>
+        <rect x="493" y="10"  width="6"   height="18"/><!-- antenna -->
+        <rect x="710" y="48"  width="88"  height="232"/>
+        <rect x="750" y="32"  width="8"   height="16"/><!-- antenna -->
+        <rect x="1042" y="40" width="82"  height="240"/>
+        <rect x="1080" y="22" width="6"   height="18"/><!-- antenna -->
+      </g>
+
+      <!-- Mid-layer buildings -->
+      <g fill="#0b1a35">
+        <rect x="0"    y="198" width="72"  height="82"/>
+        <rect x="58"   y="133" width="54"  height="147"/>
+        <rect x="68"   y="118" width="10"  height="15"/>
+        <rect x="104"  y="172" width="64"  height="108"/>
+        <rect x="158"  y="90"  width="56"  height="190"/>
+        <rect x="207"  y="158" width="48"  height="122"/>
+        <rect x="248"  y="182" width="52"  height="98"/>
+        <rect x="294"  y="125" width="66"  height="155"/>
+        <rect x="354"  y="92"  width="54"  height="188"/>
+        <rect x="364"  y="76"  width="8"   height="16"/>
+        <rect x="402"  y="164" width="60"  height="116"/>
+        <rect x="456"  y="52"  width="70"  height="228"/>
+        <rect x="489"  y="36"  width="4"   height="16"/>
+        <rect x="519"  y="138" width="72"  height="142"/>
+        <rect x="585"  y="172" width="54"  height="108"/>
+        <rect x="632"  y="104" width="68"  height="176"/>
+        <rect x="693"  y="152" width="78"  height="128"/>
+        <rect x="764"  y="84"  width="62"  height="196"/>
+        <rect x="792"  y="68"  width="6"   height="16"/>
+        <rect x="819"  y="158" width="56"  height="122"/>
+        <rect x="867"  y="124" width="72"  height="156"/>
+        <rect x="932"  y="180" width="52"  height="100"/>
+        <rect x="978"  y="102" width="66"  height="178"/>
+        <rect x="1038" y="160" width="58"  height="120"/>
+        <rect x="1090" y="135" width="68"  height="145"/>
+        <rect x="1152" y="84"  width="62"  height="196"/>
+        <rect x="1180" y="68"  width="4"   height="16"/>
+        <rect x="1208" y="164" width="68"  height="116"/>
+        <rect x="1270" y="140" width="74"  height="140"/>
+        <rect x="1338" y="178" width="78"  height="102"/>
+        <rect x="1400" y="195" width="40"  height="85"/>
+      </g>
+
+      <!-- Foreground (darkest, closest) -->
+      <g fill="#060d1e">
+        <rect x="0"    y="222" width="58"  height="58"/>
+        <rect x="272"  y="218" width="52"  height="62"/>
+        <rect x="552"  y="210" width="60"  height="70"/>
+        <rect x="843"  y="220" width="52"  height="60"/>
+        <rect x="1115" y="214" width="62"  height="66"/>
+        <rect x="1366" y="222" width="74"  height="58"/>
+      </g>
+
+      <!-- GOLD windows -->
+      <g fill="rgba(240,180,41,0.62)">
+        <!-- x=58 building -->
+        <rect x="65"  y="144" width="7" height="6" rx="1"/><rect x="80"  y="144" width="7" height="6" rx="1"/>
+        <rect x="65"  y="160" width="7" height="6" rx="1"/><rect x="80"  y="168" width="7" height="6" rx="1"/>
+        <rect x="65"  y="176" width="7" height="6" rx="1"/>
+        <!-- x=158 building -->
+        <rect x="165" y="102" width="7" height="6" rx="1"/><rect x="178" y="102" width="7" height="6" rx="1"/><rect x="191" y="102" width="7" height="6" rx="1"/>
+        <rect x="165" y="118" width="7" height="6" rx="1"/><rect x="191" y="118" width="7" height="6" rx="1"/>
+        <rect x="178" y="134" width="7" height="6" rx="1"/><rect x="165" y="150" width="7" height="6" rx="1"/>
+        <rect x="191" y="150" width="7" height="6" rx="1"/><rect x="178" y="166" width="7" height="6" rx="1"/>
+        <!-- x=294 building -->
+        <rect x="302" y="136" width="7" height="6" rx="1"/><rect x="318" y="136" width="7" height="6" rx="1"/><rect x="342" y="136" width="7" height="6" rx="1"/>
+        <rect x="302" y="152" width="7" height="6" rx="1"/><rect x="342" y="152" width="7" height="6" rx="1"/>
+        <rect x="318" y="168" width="7" height="6" rx="1"/>
+        <!-- x=354 building -->
+        <rect x="361" y="104" width="7" height="6" rx="1"/><rect x="376" y="104" width="7" height="6" rx="1"/>
+        <rect x="361" y="120" width="7" height="6" rx="1"/><rect x="376" y="136" width="7" height="6" rx="1"/>
+        <rect x="361" y="152" width="7" height="6" rx="1"/>
+        <!-- x=456 tallest building -->
+        <rect x="464" y="66"  width="7" height="6" rx="1"/><rect x="480" y="66"  width="7" height="6" rx="1"/><rect x="496" y="66"  width="7" height="6" rx="1"/>
+        <rect x="464" y="84"  width="7" height="6" rx="1"/><rect x="496" y="84"  width="7" height="6" rx="1"/>
+        <rect x="480" y="100" width="7" height="6" rx="1"/><rect x="464" y="116" width="7" height="6" rx="1"/>
+        <rect x="496" y="116" width="7" height="6" rx="1"/><rect x="480" y="132" width="7" height="6" rx="1"/>
+        <rect x="464" y="150" width="7" height="6" rx="1"/><rect x="496" y="150" width="7" height="6" rx="1"/>
+        <rect x="480" y="166" width="7" height="6" rx="1"/>
+        <!-- x=632 building -->
+        <rect x="640" y="116" width="7" height="6" rx="1"/><rect x="656" y="116" width="7" height="6" rx="1"/><rect x="673" y="116" width="7" height="6" rx="1"/>
+        <rect x="640" y="132" width="7" height="6" rx="1"/><rect x="673" y="132" width="7" height="6" rx="1"/>
+        <rect x="656" y="148" width="7" height="6" rx="1"/><rect x="640" y="165" width="7" height="6" rx="1"/>
+        <!-- x=764 building -->
+        <rect x="772" y="96"  width="7" height="6" rx="1"/><rect x="788" y="96"  width="7" height="6" rx="1"/><rect x="806" y="96"  width="7" height="6" rx="1"/>
+        <rect x="772" y="114" width="7" height="6" rx="1"/><rect x="806" y="114" width="7" height="6" rx="1"/>
+        <rect x="788" y="130" width="7" height="6" rx="1"/><rect x="772" y="148" width="7" height="6" rx="1"/>
+        <rect x="806" y="148" width="7" height="6" rx="1"/><rect x="788" y="166" width="7" height="6" rx="1"/>
+        <!-- x=978 building -->
+        <rect x="986" y="114" width="7" height="6" rx="1"/><rect x="1002" y="114" width="7" height="6" rx="1"/><rect x="1018" y="114" width="7" height="6" rx="1"/>
+        <rect x="986" y="130" width="7" height="6" rx="1"/><rect x="1018" y="130" width="7" height="6" rx="1"/>
+        <rect x="1002" y="148" width="7" height="6" rx="1"/><rect x="986" y="164" width="7" height="6" rx="1"/>
+        <!-- x=1152 building -->
+        <rect x="1160" y="96"  width="7" height="6" rx="1"/><rect x="1176" y="96"  width="7" height="6" rx="1"/><rect x="1194" y="96"  width="7" height="6" rx="1"/>
+        <rect x="1160" y="114" width="7" height="6" rx="1"/><rect x="1194" y="114" width="7" height="6" rx="1"/>
+        <rect x="1176" y="130" width="7" height="6" rx="1"/><rect x="1160" y="148" width="7" height="6" rx="1"/>
+        <rect x="1194" y="148" width="7" height="6" rx="1"/><rect x="1176" y="166" width="7" height="6" rx="1"/>
+      </g>
+
+      <!-- BLUE-WHITE windows -->
+      <g fill="rgba(148,210,255,0.52)">
+        <rect x="80"  y="160" width="7" height="6" rx="1"/>
+        <rect x="178" y="118" width="7" height="6" rx="1"/><rect x="165" y="134" width="7" height="6" rx="1"/>
+        <rect x="318" y="152" width="7" height="6" rx="1"/><rect x="302" y="168" width="7" height="6" rx="1"/>
+        <rect x="376" y="120" width="7" height="6" rx="1"/><rect x="361" y="136" width="7" height="6" rx="1"/>
+        <rect x="480" y="84"  width="7" height="6" rx="1"/><rect x="464" y="100" width="7" height="6" rx="1"/>
+        <rect x="496" y="132" width="7" height="6" rx="1"/><rect x="464" y="132" width="7" height="6" rx="1"/>
+        <rect x="656" y="132" width="7" height="6" rx="1"/><rect x="640" y="148" width="7" height="6" rx="1"/>
+        <rect x="788" y="114" width="7" height="6" rx="1"/><rect x="772" y="130" width="7" height="6" rx="1"/>
+        <rect x="806" y="130" width="7" height="6" rx="1"/><rect x="1002" y="130" width="7" height="6" rx="1"/>
+        <rect x="986" y="148" width="7" height="6" rx="1"/><rect x="1176" y="114" width="7" height="6" rx="1"/>
+        <rect x="1160" y="130" width="7" height="6" rx="1"/><rect x="1194" y="130" width="7" height="6" rx="1"/>
+      </g>
+
+      <!-- Gold horizon line -->
+      <rect x="0" y="277" width="1440" height="1" fill="rgba(240,180,41,0.12)"/>
+
+      <!-- Background fill -->
+      <rect width="1440" height="280" fill="url(#skyGrad)" pointer-events="none"/>
+    </svg>
+  </div>
+
+  <!-- Content -->
+  <div class="container" style="position:relative;z-index:1;width:100%;">
+    <div class="hero-grid">
+
+      <!-- LEFT: Text content -->
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Live Platform &nbsp;·&nbsp; Payouts Every 24 Hours
+        </div>
+
+        <h1 class="hero-title display">
+          <span class="hero-title-line">Invest Smarter.</span>
+          <span class="hero-title-line"><em class="hero-shine">Earn Faster.</em></span>
+        </h1>
+
+        <p class="hero-desc">
+          VeloxProfits delivers consistent daily returns through advanced algorithmic trading and diversified global markets. Join over 85,000 investors already growing their wealth.
+        </p>
+
+        <div class="hero-actions">
+          <a href="start.html" class="btn btn-gold btn-lg">Start Investing &nbsp;→</a>
+          <a href="about.html" class="btn btn-ghost btn-lg">Learn More</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <div class="hero-stat-num gradient-text" data-target="85000" data-suffix="+">0</div>
+            <div class="hero-stat-lbl">Active Investors</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-num gradient-text" data-target="25" data-prefix="$" data-suffix="M+">0</div>
+            <div class="hero-stat-lbl">Total Invested</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-num gradient-text" data-target="99.9" data-suffix="%" data-decimals="1">0</div>
+            <div class="hero-stat-lbl">Uptime</div>
+          </div>
+          <div class="hero-stat-item">
+            <div class="hero-stat-num gradient-text" data-target="4" data-suffix="+ Yrs">0</div>
+            <div class="hero-stat-lbl">In Operation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Floating chart card -->
+      <div class="hero-visual" style="display:flex;align-items:center;justify-content:center;">
+        <div style="position:relative;max-width:380px;width:100%;">
+          <div class="hero-chart-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+              <div>
+                <div style="font-size:0.75rem;color:var(--text-2);margin-bottom:5px;letter-spacing:0.05em;text-transform:uppercase;">Portfolio Growth</div>
+                <div style="font-size:1.9rem;font-weight:800;letter-spacing:-0.02em;" class="gradient-text">+$12,840</div>
+              </div>
+              <span class="badge badge-green" style="font-size:0.8rem;">↑ 15.2%</span>
+            </div>
+
+            <!-- Chart bars -->
+            <div style="display:flex;gap:5px;align-items:flex-end;height:80px;margin-bottom:14px;">
+              <div style="flex:1;background:rgba(240,180,41,0.15);border-radius:4px 4px 0 0;height:38%;"></div>
+              <div style="flex:1;background:rgba(240,180,41,0.22);border-radius:4px 4px 0 0;height:52%;"></div>
+              <div style="flex:1;background:rgba(240,180,41,0.18);border-radius:4px 4px 0 0;height:43%;"></div>
+              <div style="flex:1;background:rgba(240,180,41,0.32);border-radius:4px 4px 0 0;height:64%;"></div>
+              <div style="flex:1;background:rgba(240,180,41,0.28);border-radius:4px 4px 0 0;height:57%;"></div>
+              <div style="flex:1;background:rgba(240,180,41,0.42);border-radius:4px 4px 0 0;height:72%;"></div>
+              <div style="flex:1;background:rgba(240,180,41,0.55);border-radius:4px 4px 0 0;height:84%;"></div>
+              <div style="flex:1;background:var(--gold);border-radius:4px 4px 0 0;height:100%;box-shadow:0 -4px 20px rgba(240,180,41,0.5);"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-3);padding:0 2px;">
+              <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
+            </div>
+
+            <div style="height:1px;background:rgba(255,255,255,0.06);margin:16px 0;"></div>
+
+            <div style="display:flex;gap:0;justify-content:space-between;">
+              <div style="text-align:left;">
+                <div style="font-size:0.7rem;color:var(--text-2);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em;">Daily Return</div>
+                <div style="font-size:1.05rem;font-weight:700;color:var(--green);">+$428.00</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:0.7rem;color:var(--text-2);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em;">Next Payout</div>
+                <div style="font-size:1.05rem;font-weight:700;" id="countdown">23:14:08</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.7rem;color:var(--text-2);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em;">Active Plan</div>
+                <div style="font-size:1.05rem;font-weight:700;color:var(--gold);">Gold</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating notification cards -->
+          <div class="mini-card top-right">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:28px;height:28px;border-radius:50%;background:rgba(16,185,129,0.15);display:flex;align-items:center;justify-content:center;font-size:0.9rem;">↑</div>
+              <div>
+                <div style="font-size:0.72rem;color:var(--text-2);">New Deposit</div>
+                <div style="font-weight:700;color:var(--green);font-size:0.88rem;">+$5,000 BTC</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-card bottom-left">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:28px;height:28px;border-radius:50%;background:rgba(240,180,41,0.15);display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:var(--gold);">⚡</div>
+              <div>
+                <div style="font-size:0.72rem;color:var(--text-2);">Withdrawal</div>
+                <div style="font-weight:700;color:var(--gold);font-size:0.88rem;">$1,840 USDT</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ TICKER ══════════════════════ -->
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <div class="ticker-item">₿ BTC/USD <span class="up">$67,420 ↑ 2.4%</span></div>
+    <div class="ticker-item">Ξ ETH/USD <span class="up">$3,540 ↑ 1.8%</span></div>
+    <div class="ticker-item">₮ USDT <span class="up">$1.00 Stable</span></div>
+    <div class="ticker-item">SOL/USD <span class="up">$184.20 ↑ 3.1%</span></div>
+    <div class="ticker-item">BNB/USD <span class="up">$590.00 ↑ 0.9%</span></div>
+    <div class="ticker-item">XRP/USD <span class="down">$0.625 ↓ 0.5%</span></div>
+    <div class="ticker-item">ADA/USD <span class="up">$0.48 ↑ 1.2%</span></div>
+    <div class="ticker-item">DOGE/USD <span class="up">$0.162 ↑ 4.5%</span></div>
+    <div class="ticker-item">LTC/USD <span class="down">$88.30 ↓ 0.3%</span></div>
+    <div class="ticker-item">DOT/USD <span class="up">$7.85 ↑ 2.0%</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════ STATS BAR ══════════════════════ -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item fade-up">
+        <div class="stat-num gradient-text" data-target="85247" data-suffix="+">0</div>
+        <div class="stat-label">Registered Members</div>
+      </div>
+      <div class="stat-item fade-up">
+        <div class="stat-num gradient-text" data-prefix="$" data-target="25.6" data-suffix="M" data-decimals="1">0</div>
+        <div class="stat-label">Total Deposited</div>
+      </div>
+      <div class="stat-item fade-up">
+        <div class="stat-num gradient-text" data-prefix="$" data-target="18.3" data-suffix="M" data-decimals="1">0</div>
+        <div class="stat-label">Total Withdrawn</div>
+      </div>
+      <div class="stat-item fade-up">
+        <div class="stat-num gradient-text" data-target="99.9" data-suffix="%" data-decimals="1">0</div>
+        <div class="stat-label">Platform Uptime</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ INVESTMENT PLANS ══════════════════════ -->
+<section class="section" id="plans">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Investment Plans</div>
+      <h2 class="section-title">Choose Your <span class="gradient-text">Growth Plan</span></h2>
+      <p class="section-sub">Select a plan that matches your investment goals. All plans include principal return and daily payouts.</p>
+    </div>
+
+    <div class="plans-grid">
+
+      <!-- Starter -->
+      <div class="plan-card fade-up">
+        <div class="plan-icon bronze">🥉</div>
+        <div class="plan-name">Starter</div>
+        <div class="plan-rate gradient-text-blue">5%</div>
+        <div class="plan-rate-sub">Daily for 20 Days</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="check">✓</span> <span>Min: <strong>$100</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Max: <strong>$999</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Principal <strong>Return</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Total ROI: <strong>100%</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Instant <strong>Withdrawal</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>24/7 <strong>Support</strong></span></div>
+        </div>
+        <a href="start.html" class="btn btn-outline plan-btn">Invest Now</a>
+      </div>
+
+      <!-- Silver -->
+      <div class="plan-card fade-up">
+        <div class="plan-icon silver">🥈</div>
+        <div class="plan-name">Silver</div>
+        <div class="plan-rate gradient-text-blue">7%</div>
+        <div class="plan-rate-sub">Daily for 25 Days</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="check">✓</span> <span>Min: <strong>$1,000</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Max: <strong>$4,999</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Principal <strong>Return</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Total ROI: <strong>175%</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Instant <strong>Withdrawal</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Priority <strong>Support</strong></span></div>
+        </div>
+        <a href="start.html" class="btn btn-outline plan-btn">Invest Now</a>
+      </div>
+
+      <!-- Gold — FEATURED -->
+      <div class="plan-card featured fade-up">
+        <div class="plan-popular"><span class="badge badge-gold">⭐ Most Popular</span></div>
+        <div class="plan-icon gold">🥇</div>
+        <div class="plan-name">Gold</div>
+        <div class="plan-rate gradient-text">10%</div>
+        <div class="plan-rate-sub">Daily for 30 Days</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="check">✓</span> <span>Min: <strong>$5,000</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Max: <strong>$19,999</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Principal <strong>Return</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Total ROI: <strong>300%</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Instant <strong>Withdrawal</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Dedicated <strong>Manager</strong></span></div>
+        </div>
+        <a href="start.html" class="btn btn-gold plan-btn">Invest Now →</a>
+      </div>
+
+      <!-- VIP -->
+      <div class="plan-card fade-up">
+        <div class="plan-popular"><span class="badge badge-hot">🔥 VIP</span></div>
+        <div class="plan-icon vip">💎</div>
+        <div class="plan-name">VIP Elite</div>
+        <div class="plan-rate" style="background:linear-gradient(135deg,#a78bfa,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">15%</div>
+        <div class="plan-rate-sub">Daily for 40 Days</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="check">✓</span> <span>Min: <strong>$20,000</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Max: <strong>$100,000</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Principal <strong>Return</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Total ROI: <strong>600%</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Instant <strong>Withdrawal</strong></span></div>
+          <div class="plan-feature"><span class="check">✓</span> <span>Private <strong>Portfolio</strong></span></div>
+        </div>
+        <a href="start.html" class="btn btn-outline plan-btn">Invest Now</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ HOW IT WORKS ══════════════════════ -->
+<section class="section" style="background:var(--bg-1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Start in <span class="gradient-text">4 Simple Steps</span></h2>
+      <p class="section-sub">Getting started with VeloxProfits is quick, simple, and secure.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item fade-up">
+        <div class="step-num">1</div>
+        <div class="step-title">Create Account</div>
+        <div class="step-desc">Register for free in under 2 minutes. No KYC required to begin investing.</div>
+      </div>
+      <div class="step-item fade-up">
+        <div class="step-num">2</div>
+        <div class="step-title">Choose a Plan</div>
+        <div class="step-desc">Select an investment plan that matches your budget and return goals.</div>
+      </div>
+      <div class="step-item fade-up">
+        <div class="step-num">3</div>
+        <div class="step-title">Make a Deposit</div>
+        <div class="step-desc">Fund your account with Bitcoin, Ethereum, USDT, or other supported methods.</div>
+      </div>
+      <div class="step-item fade-up">
+        <div class="step-num">4</div>
+        <div class="step-title">Earn Daily</div>
+        <div class="step-desc">Watch your returns accumulate daily. Withdraw anytime — no lock-in.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FEATURES ══════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Why VeloxProfits</div>
+      <h2 class="section-title">Built for <span class="gradient-text">Serious Investors</span></h2>
+      <p class="section-sub">Every feature is designed to protect your capital and maximize your returns.</p>
+    </div>
+    <div class="features-grid" style="margin-top:56px;">
+      <div class="feature-card fade-up">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-title">Secured & Insured</div>
+        <div class="feature-desc">Your funds are protected by multi-layer security protocols and SSL encryption. We maintain a dedicated insurance fund for investor protection.</div>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Instant Withdrawals</div>
+        <div class="feature-desc">Withdraw your earnings at any time — no delays, no paperwork. Payouts are processed automatically within seconds of your request.</div>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">📈</div>
+        <div class="feature-title">Algorithmic Trading</div>
+        <div class="feature-desc">Our AI-powered trading engine operates 24/7 across global crypto and forex markets, capitalizing on micro-opportunities to deliver consistent returns.</div>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">🌍</div>
+        <div class="feature-title">Global Accessibility</div>
+        <div class="feature-desc">Available in 150+ countries. Invest and withdraw in your preferred cryptocurrency with no geographic restrictions.</div>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">💰</div>
+        <div class="feature-title">Referral Rewards</div>
+        <div class="feature-desc">Earn up to 5% commission on every deposit made by your referred friends. Our 3-tier affiliate program generates passive income indefinitely.</div>
+      </div>
+      <div class="feature-card fade-up">
+        <div class="feature-icon">🕐</div>
+        <div class="feature-title">24/7 Live Support</div>
+        <div class="feature-desc">Our dedicated support team is available around the clock via live chat and email to answer questions and resolve issues instantly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ AFFILIATE PROMO ══════════════════════ -->
+<section class="section" style="background:var(--bg-1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="two-col-grid">
+      <div class="fade-up">
+        <div class="section-label">Affiliate Program</div>
+        <h2 class="section-title">Earn While <span class="gradient-text">You Sleep</span></h2>
+        <p style="color:var(--text-2);line-height:1.75;margin-bottom:24px;">
+          Share your unique referral link and earn commissions on 3 levels of referrals — forever. No cap, no expiry. The more you share, the more you earn.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:32px;">
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);">
+            <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:800;color:#050a14;font-size:0.9rem;">L1</div>
+            <div>
+              <div style="font-weight:600;font-size:0.95rem;">Level 1 Referral</div>
+              <div style="font-size:0.82rem;color:var(--text-2);">Direct referrals you bring in</div>
+            </div>
+            <div style="margin-left:auto;font-size:1.5rem;font-weight:800;color:var(--gold);">5%</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);">
+            <div style="width:44px;height:44px;border-radius:50%;background:rgba(59,130,246,0.2);border:1px solid rgba(59,130,246,0.3);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--blue);font-size:0.9rem;">L2</div>
+            <div>
+              <div style="font-weight:600;font-size:0.95rem;">Level 2 Referral</div>
+              <div style="font-size:0.82rem;color:var(--text-2);">Referrals made by your referrals</div>
+            </div>
+            <div style="margin-left:auto;font-size:1.5rem;font-weight:800;color:var(--blue);">3%</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card);">
+            <div style="width:44px;height:44px;border-radius:50%;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.25);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--green);font-size:0.9rem;">L3</div>
+            <div>
+              <div style="font-weight:600;font-size:0.95rem;">Level 3 Referral</div>
+              <div style="font-size:0.82rem;color:var(--text-2);">3rd tier network earnings</div>
+            </div>
+            <div style="margin-left:auto;font-size:1.5rem;font-weight:800;color:var(--green);">1%</div>
+          </div>
+        </div>
+        <a href="affiliate.html" class="btn btn-gold btn-lg">Join Affiliate Program →</a>
+      </div>
+      <div class="fade-up" style="padding:32px;background:var(--bg-card);border:1px solid var(--border-gold);border-radius:var(--radius-xl);">
+        <div style="text-align:center;margin-bottom:28px;">
+          <div style="font-size:0.8rem;color:var(--text-2);margin-bottom:4px;">Potential Monthly Earnings</div>
+          <div style="font-size:3rem;font-weight:900;" class="gradient-text">$4,500+</div>
+          <div style="font-size:0.82rem;color:var(--text-2);">With just 100 active referrals</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);">
+            <span style="font-size:0.85rem;color:var(--text-2);">Your Referrals (L1)</span>
+            <span style="font-weight:700;">100 people</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);">
+            <span style="font-size:0.85rem;color:var(--text-2);">Avg. Deposit</span>
+            <span style="font-weight:700;">$1,000</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);">
+            <span style="font-size:0.85rem;color:var(--text-2);">L1 Commission (5%)</span>
+            <span style="font-weight:700;color:var(--gold);">$5,000</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
+            <span style="font-size:0.85rem;color:var(--text-2);">L2+L3 Bonus</span>
+            <span style="font-weight:700;color:var(--green);">+$2,400</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ TESTIMONIALS ══════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Testimonials</div>
+      <h2 class="section-title">What Our <span class="gradient-text">Investors Say</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"VeloxProfits has been the most reliable investment platform I've used. Daily withdrawals come through like clockwork and customer support is outstanding."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JM</div>
+          <div>
+            <div class="testi-name">James Morrison</div>
+            <div class="testi-country">🇺🇸 United States · Gold Plan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I started with $1,000 on the Silver plan just to test, and after 25 days I had my full principal back plus $1,750. Now I'm on the Gold plan and growing fast."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SK</div>
+          <div>
+            <div class="testi-name">Sophia K.</div>
+            <div class="testi-country">🇬🇧 United Kingdom · Silver Plan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The affiliate program alone earns me $800–$1,200 per month. Combined with my own VIP plan returns, VeloxProfits is genuinely life-changing."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RC</div>
+          <div>
+            <div class="testi-name">Ryan C.</div>
+            <div class="testi-country">🇺🇸 United States · VIP Elite Plan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ PAYMENT METHODS ══════════════════════ -->
+<section class="section-sm" style="background:var(--bg-1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container text-center">
+    <div class="section-label" style="margin:0 auto 20px;">Accepted Payments</div>
+    <h3 style="font-size:1.4rem;margin-bottom:8px;">Deposit &amp; Withdraw With Ease</h3>
+    <p style="color:var(--text-2);font-size:0.9rem;margin-bottom:0;">Multiple payment options for maximum convenience</p>
+    <div class="payments-row">
+      <div class="payment-pill"><span>₿</span> Bitcoin</div>
+      <div class="payment-pill"><span>Ξ</span> Ethereum</div>
+      <div class="payment-pill"><span>₮</span> USDT (TRC20)</div>
+      <div class="payment-pill"><span>₮</span> USDT (ERC20)</div>
+      <div class="payment-pill"><span>🅱</span> BNB</div>
+      <div class="payment-pill"><span>💸</span> Perfect Money</div>
+      <div class="payment-pill"><span>💳</span> Payeer</div>
+      <div class="payment-pill"><span>◎</span> Litecoin</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CTA ══════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="section-label" style="margin:0 auto 20px;">Start Today</div>
+    <h2 class="section-title display">Ready to <span class="gradient-text">Grow Your Wealth?</span></h2>
+    <p>Join 85,000+ investors already earning daily with VeloxProfits. No experience needed.</p>
+    <div class="actions">
+      <a href="start.html" class="btn btn-gold btn-lg">Create Free Account →</a>
+      <a href="faq.html" class="btn btn-ghost btn-lg">Read FAQ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3><span style="color:var(--gold);">Velox</span>Profits</h3>
+        <p>VeloxProfits is a premier investment platform delivering consistent daily returns through advanced algorithmic trading and diversified global market strategies.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="#" title="Telegram">✈</a>
+          <a class="social-btn" href="#" title="Twitter">𝕏</a>
+          <a class="social-btn" href="#" title="Instagram">📷</a>
+          <a class="social-btn" href="#" title="Facebook">f</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="start.html">Investment Plans</a></li>
+          <li><a href="affiliate.html">Affiliate Program</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="support.html">Contact Us</a></li>
+          <li><a href="rules.html">Terms &amp; Rules</a></li>
+          <li><a href="#">Live Chat</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="rules.html">Privacy Policy</a></li>
+          <li><a href="rules.html">Terms of Service</a></li>
+          <li><a href="rules.html">AML Policy</a></li>
+          <li><a href="rules.html">Risk Disclosure</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 VeloxProfits. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="rules.html">Privacy</a>
+        <a href="rules.html">Terms</a>
+        <a href="support.html">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

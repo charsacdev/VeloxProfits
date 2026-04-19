@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account — VeloxProfits</title>
+  <meta name="description" content="Join VeloxProfits and start earning consistent daily returns today."/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f0b429'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='18' fill='%23030712'>V</text></svg>"/>
+</head>
+<body class="auth-body">
+
+<!-- BACKGROUND GLOWS -->
+<div class="auth-glow auth-glow-1"></div>
+<div class="auth-glow auth-glow-2"></div>
+
+<!-- AUTH CARD -->
+<main class="auth-wrap">
+  <div class="auth-card auth-card-wide">
+
+    <!-- Header -->
+    <div class="auth-card-header">
+      <a href="index.html" class="auth-brand">
+        <div class="auth-brand-icon">V</div>
+        <span class="auth-brand-text">Velox<span>Profits</span></span>
+      </a>
+      <h1 class="auth-title">Create Your Account</h1>
+      <p class="auth-subtitle">Join 85,000+ investors already growing their wealth</p>
+    </div>
+
+    <!-- Form -->
+    <form class="auth-form" id="registerForm" novalidate>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="firstName">First Name</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input class="form-input" type="text" id="firstName" name="firstName" placeholder="John" autocomplete="given-name" required/>
+          </div>
+          <span class="form-error" id="firstNameErr"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="lastName">Last Name</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input class="form-input" type="text" id="lastName" name="lastName" placeholder="Doe" autocomplete="family-name" required/>
+          </div>
+          <span class="form-error" id="lastNameErr"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <div class="input-wrap">
+          <span class="input-icon">✉</span>
+          <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required/>
+        </div>
+        <span class="form-error" id="emailErr"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="phone">Phone Number <span class="form-optional">Optional</span></label>
+        <div class="input-wrap">
+          <span class="input-icon">📱</span>
+          <input class="form-input" type="tel" id="phone" name="phone" placeholder="+1 234 567 8900" autocomplete="tel"/>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input class="form-input" type="password" id="password" name="password" placeholder="Min. 8 characters" autocomplete="new-password" required/>
+            <button type="button" class="pw-toggle" id="pwToggle1" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="pw-strength" id="pwStrength" style="display:none;">
+            <div class="pw-strength-bar"><div class="pw-strength-fill" id="pwStrengthFill"></div></div>
+            <span class="pw-strength-label" id="pwStrengthLabel"></span>
+          </div>
+          <span class="form-error" id="passwordErr"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input class="form-input" type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat password" autocomplete="new-password" required/>
+            <button type="button" class="pw-toggle" id="pwToggle2" aria-label="Show password">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="form-error" id="confirmPasswordErr"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="referral">Referral Code <span class="form-optional">Optional</span></label>
+        <div class="input-wrap">
+          <span class="input-icon">🎁</span>
+          <input class="form-input" type="text" id="referral" name="referral" placeholder="Enter referral code"/>
+        </div>
+      </div>
+
+      <div class="form-check-row" style="margin-bottom:8px;">
+        <label class="form-check">
+          <input type="checkbox" id="terms" name="terms" required/>
+          <span class="form-check-box"></span>
+          <span class="form-check-label">I agree to the <a href="rules.html" class="auth-link">Terms of Service</a> and <a href="rules.html" class="auth-link">Privacy Policy</a></span>
+        </label>
+      </div>
+      <span class="form-error" id="termsErr"></span>
+
+      <div class="form-check-row" style="margin-top:4px;">
+        <label class="form-check">
+          <input type="checkbox" id="marketing" name="marketing"/>
+          <span class="form-check-box"></span>
+          <span class="form-check-label">Send me platform updates and investment tips</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-gold btn-full" id="registerBtn" style="margin-top:24px;">
+        <span id="registerBtnText">Create Free Account →</span>
+        <span id="registerBtnSpinner" class="btn-spinner" style="display:none;"></span>
+      </button>
+
+      <!-- Benefits row -->
+      <div class="auth-benefits">
+        <span>✓ No setup fees</span>
+        <span>✓ Daily payouts</span>
+        <span>✓ Cancel anytime</span>
+      </div>
+
+      <div class="auth-form-footer">
+        Already have an account? <a href="login.html" class="auth-link">Sign in →</a>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Trust badges -->
+  <div class="auth-trust">
+    <span class="auth-trust-item">🔒 SSL Encrypted</span>
+    <span class="auth-trust-item">🛡️ 2FA Protected</span>
+    <span class="auth-trust-item">✅ Regulated Platform</span>
+  </div>
+</main>
+
+<script src="assets/js/main.js"></script>
+<script>
+  /* Password toggle helpers */
+  function makePwToggle(btnId, inputId) {
+    const btn = document.getElementById(btnId);
+    const inp = document.getElementById(inputId);
+    if (!btn || !inp) return;
+    btn.addEventListener('click', () => {
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.querySelector('svg').innerHTML = show
+        ? '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>'
+        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+    });
+  }
+  makePwToggle('pwToggle1', 'password');
+  makePwToggle('pwToggle2', 'confirmPassword');
+
+  /* Password strength meter */
+  const pwInput = document.getElementById('password');
+  const pwStrengthWrap  = document.getElementById('pwStrength');
+  const pwStrengthFill  = document.getElementById('pwStrengthFill');
+  const pwStrengthLabel = document.getElementById('pwStrengthLabel');
+  const strengthLevels  = [
+    { label: 'Weak',   color: '#ef4444', w: '25%'  },
+    { label: 'Fair',   color: '#f59e0b', w: '50%'  },
+    { label: 'Good',   color: '#3b82f6', w: '75%'  },
+    { label: 'Strong', color: '#10b981', w: '100%' },
+  ];
+  if (pwInput) {
+    pwInput.addEventListener('input', () => {
+      const v = pwInput.value;
+      if (!v) { pwStrengthWrap.style.display = 'none'; return; }
+      pwStrengthWrap.style.display = 'flex';
+      let score = 0;
+      if (v.length >= 8)  score++;
+      if (/[A-Z]/.test(v)) score++;
+      if (/[0-9]/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+      const lvl = strengthLevels[Math.max(0, score - 1)];
+      pwStrengthFill.style.width = lvl.w;
+      pwStrengthFill.style.background = lvl.color;
+      pwStrengthLabel.textContent = lvl.label;
+      pwStrengthLabel.style.color = lvl.color;
+    });
+  }
+
+  /* Form validation */
+  document.getElementById('registerForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    const fields = [
+      { id: 'firstName', errId: 'firstNameErr', msg: 'First name is required.' },
+      { id: 'lastName',  errId: 'lastNameErr',  msg: 'Last name is required.'  },
+    ];
+    fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      const err = document.getElementById(f.errId);
+      if (!el.value.trim()) {
+        err.textContent = f.msg; el.classList.add('input-error'); valid = false;
+      } else { err.textContent = ''; el.classList.remove('input-error'); }
+    });
+
+    const email = document.getElementById('email');
+    const emailErr = document.getElementById('emailErr');
+    if (!email.value || !/\S+@\S+\.\S+/.test(email.value)) {
+      emailErr.textContent = 'Please enter a valid email address.';
+      email.classList.add('input-error'); valid = false;
+    } else { emailErr.textContent = ''; email.classList.remove('input-error'); }
+
+    const pw  = document.getElementById('password');
+    const cpw = document.getElementById('confirmPassword');
+    const pwErr  = document.getElementById('passwordErr');
+    const cpwErr = document.getElementById('confirmPasswordErr');
+    if (!pw.value || pw.value.length < 8) {
+      pwErr.textContent = 'Password must be at least 8 characters.';
+      pw.classList.add('input-error'); valid = false;
+    } else { pwErr.textContent = ''; pw.classList.remove('input-error'); }
+
+    if (cpw.value !== pw.value) {
+      cpwErr.textContent = 'Passwords do not match.';
+      cpw.classList.add('input-error'); valid = false;
+    } else { cpwErr.textContent = ''; cpw.classList.remove('input-error'); }
+
+    const terms    = document.getElementById('terms');
+    const termsErr = document.getElementById('termsErr');
+    if (!terms.checked) {
+      termsErr.textContent = 'You must agree to the terms to continue.'; valid = false;
+    } else { termsErr.textContent = ''; }
+
+    if (!valid) return;
+
+    const btn  = document.getElementById('registerBtn');
+    const txt  = document.getElementById('registerBtnText');
+    const spin = document.getElementById('registerBtnSpinner');
+    btn.disabled = true;
+    txt.textContent = 'Creating your account…';
+    spin.style.display = 'inline-block';
+
+    setTimeout(() => {
+      txt.textContent = '✓ Account created! Redirecting…';
+      spin.style.display = 'none';
+    }, 2000);
+  });
+</script>
+</body>
+</html>

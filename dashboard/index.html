@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — VeloxProfits</title>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <link rel="stylesheet" href="../assets/css/dashboard.css"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f0b429'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='18' fill='%23030712'>V</text></svg>"/>
+</head>
+<body class="dash-body">
+
+<!-- SIDEBAR -->
+<aside class="dash-sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <a href="../index.html" class="auth-brand">
+      <div class="auth-brand-icon">V</div>
+      <span class="auth-brand-text">Velox<span>Profits</span></span>
+    </a>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="sidebar-avatar">JD</div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">John Doe</div>
+      <div class="sidebar-user-status"><span class="status-dot"></span> Active</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="index.html" class="sidebar-link active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Overview
+    </a>
+    <a href="deposit.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m0 0l-4-4m4 4l4-4"/><path d="M3 18h18"/></svg>
+      Deposit
+    </a>
+    <a href="withdraw.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V8m0 0l-4 4m4-4l4 4"/><path d="M3 6h18"/></svg>
+      Withdraw
+    </a>
+    <a href="profile.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Profile
+    </a>
+    <a href="../index.html" class="sidebar-link sidebar-link-logout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </a>
+  </nav>
+</aside>
+
+<!-- OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- MAIN -->
+<div class="dash-main">
+
+  <!-- TOPBAR -->
+  <header class="dash-topbar">
+    <button class="topbar-menu-btn" id="menuBtn">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="topbar-title">Overview</div>
+    <div class="topbar-actions">
+      <a href="deposit.html" class="btn btn-gold" style="padding:8px 20px;font-size:0.85rem;">+ Deposit</a>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="dash-content">
+
+    <!-- STAT CARDS -->
+    <div class="dash-stats">
+      <div class="dash-stat-card dash-stat-gold">
+        <div class="stat-label">Total Balance</div>
+        <div class="stat-value">$12,480.00</div>
+        <div class="stat-change stat-up">+$320.00 today</div>
+      </div>
+      <div class="dash-stat-card dash-stat-green">
+        <div class="stat-label">Total Earnings</div>
+        <div class="stat-value">$3,241.50</div>
+        <div class="stat-change stat-up">+4.2% this week</div>
+      </div>
+      <div class="dash-stat-card dash-stat-blue">
+        <div class="stat-label">Active Investments</div>
+        <div class="stat-value">$8,000.00</div>
+        <div class="stat-change stat-neutral">2 active plans</div>
+      </div>
+      <div class="dash-stat-card dash-stat-purple">
+        <div class="stat-label">Total Withdrawn</div>
+        <div class="stat-value">$1,200.00</div>
+        <div class="stat-change stat-neutral">3 withdrawals</div>
+      </div>
+    </div>
+
+    <!-- ACTIVE PLANS -->
+    <div class="dash-panel">
+      <div class="dash-panel-header">
+        <h2 class="dash-panel-title">Active Investment Plans</h2>
+      </div>
+      <div class="plan-progress-list">
+        <div class="plan-progress-item">
+          <div class="plan-progress-top">
+            <div>
+              <div class="plan-progress-name">Gold Plan</div>
+              <div class="plan-progress-meta">$5,000 · 3.5% daily · 30 days</div>
+            </div>
+            <div class="plan-progress-earn">+$175.00/day</div>
+          </div>
+          <div class="plan-progress-bar-wrap">
+            <div class="plan-progress-bar" style="width:43%"></div>
+          </div>
+          <div class="plan-progress-days">13 of 30 days completed</div>
+        </div>
+        <div class="plan-progress-item">
+          <div class="plan-progress-top">
+            <div>
+              <div class="plan-progress-name">Silver Plan</div>
+              <div class="plan-progress-meta">$3,000 · 2.5% daily · 20 days</div>
+            </div>
+            <div class="plan-progress-earn">+$75.00/day</div>
+          </div>
+          <div class="plan-progress-bar-wrap">
+            <div class="plan-progress-bar plan-progress-bar-blue" style="width:70%"></div>
+          </div>
+          <div class="plan-progress-days">14 of 20 days completed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT TRANSACTIONS -->
+    <div class="dash-panel">
+      <div class="dash-panel-header">
+        <h2 class="dash-panel-title">Recent Transactions</h2>
+        <a href="deposit.html" class="dash-panel-link">View all →</a>
+      </div>
+      <div class="table-responsive">
+        <table id="txTable" class="dash-table display nowrap" style="width:100%">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Asset</th>
+              <th>Status</th>
+              <th>Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2026-04-17</td><td><span class="tx-type tx-deposit">Deposit</span></td><td>$5,000.00</td><td>BTC</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260417-001</td></tr>
+            <tr><td>2026-04-15</td><td><span class="tx-type tx-deposit">Deposit</span></td><td>$3,000.00</td><td>USDT</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260415-002</td></tr>
+            <tr><td>2026-04-14</td><td><span class="tx-type tx-earn">Earning</span></td><td>$175.00</td><td>BTC</td><td><span class="badge-status badge-completed">Completed</span></td><td>ERN-20260414-003</td></tr>
+            <tr><td>2026-04-13</td><td><span class="tx-type tx-earn">Earning</span></td><td>$75.00</td><td>USDT</td><td><span class="badge-status badge-completed">Completed</span></td><td>ERN-20260413-004</td></tr>
+            <tr><td>2026-04-12</td><td><span class="tx-type tx-withdraw">Withdrawal</span></td><td>$500.00</td><td>BTC</td><td><span class="badge-status badge-completed">Completed</span></td><td>WIT-20260412-005</td></tr>
+            <tr><td>2026-04-11</td><td><span class="tx-type tx-deposit">Deposit</span></td><td>$1,000.00</td><td>ETH</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260411-006</td></tr>
+            <tr><td>2026-04-10</td><td><span class="tx-type tx-earn">Earning</span></td><td>$140.00</td><td>BTC</td><td><span class="badge-status badge-completed">Completed</span></td><td>ERN-20260410-007</td></tr>
+            <tr><td>2026-04-09</td><td><span class="tx-type tx-withdraw">Withdrawal</span></td><td>$400.00</td><td>USDT</td><td><span class="badge-status badge-completed">Completed</span></td><td>WIT-20260409-008</td></tr>
+            <tr><td>2026-04-08</td><td><span class="tx-type tx-deposit">Deposit</span></td><td>$2,500.00</td><td>LTC</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260408-009</td></tr>
+            <tr><td>2026-04-07</td><td><span class="tx-type tx-withdraw">Withdrawal</span></td><td>$300.00</td><td>ETH</td><td><span class="badge-status badge-pending">Pending</span></td><td>WIT-20260407-010</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /.dash-content -->
+</div><!-- /.dash-main -->
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+  $(document).ready(function () {
+    $('#txTable').DataTable({
+      order: [[0, 'desc']],
+      pageLength: 5,
+      lengthMenu: [5, 10, 25],
+      language: { search: '', searchPlaceholder: 'Search transactions…', lengthMenu: 'Show _MENU_' }
+    });
+  });
+
+  // Sidebar toggle
+  document.getElementById('menuBtn').addEventListener('click', function () {
+    document.getElementById('sidebar').classList.toggle('sidebar-open');
+    document.getElementById('sidebarOverlay').classList.toggle('overlay-show');
+  });
+  document.getElementById('sidebarOverlay').addEventListener('click', function () {
+    document.getElementById('sidebar').classList.remove('sidebar-open');
+    this.classList.remove('overlay-show');
+  });
+</script>
+</body>
+</html>

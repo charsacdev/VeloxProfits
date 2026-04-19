@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Withdraw — VeloxProfits</title>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <link rel="stylesheet" href="../assets/css/dashboard.css"/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f0b429'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='900' font-size='18' fill='%23030712'>V</text></svg>"/>
+</head>
+<body class="dash-body">
+
+<!-- SIDEBAR -->
+<aside class="dash-sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <a href="../index.html" class="auth-brand">
+      <div class="auth-brand-icon">V</div>
+      <span class="auth-brand-text">Velox<span>Profits</span></span>
+    </a>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="sidebar-avatar">JD</div>
+    <div class="sidebar-user-info">
+      <div class="sidebar-user-name">John Doe</div>
+      <div class="sidebar-user-status"><span class="status-dot"></span> Active</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="index.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Overview
+    </a>
+    <a href="deposit.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m0 0l-4-4m4 4l4-4"/><path d="M3 18h18"/></svg>
+      Deposit
+    </a>
+    <a href="withdraw.html" class="sidebar-link active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V8m0 0l-4 4m4-4l4 4"/><path d="M3 6h18"/></svg>
+      Withdraw
+    </a>
+    <a href="profile.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Profile
+    </a>
+    <a href="../index.html" class="sidebar-link sidebar-link-logout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </a>
+  </nav>
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- MAIN -->
+<div class="dash-main">
+  <header class="dash-topbar">
+    <button class="topbar-menu-btn" id="menuBtn">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="topbar-title">Withdraw</div>
+    <div class="topbar-actions"></div>
+  </header>
+
+  <div class="dash-content">
+
+    <!-- BALANCE CARDS -->
+    <div class="dash-stats" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+      <div class="dash-stat-card dash-stat-green">
+        <div class="stat-label">Available Balance</div>
+        <div class="stat-value">$4,480.00</div>
+        <div class="stat-change stat-neutral">Ready to withdraw</div>
+      </div>
+      <div class="dash-stat-card dash-stat-blue">
+        <div class="stat-label">Pending Earnings</div>
+        <div class="stat-value">$875.00</div>
+        <div class="stat-change stat-neutral">Releasing in 3 days</div>
+      </div>
+      <div class="dash-stat-card dash-stat-purple">
+        <div class="stat-label">Total Withdrawn</div>
+        <div class="stat-value">$1,200.00</div>
+        <div class="stat-change stat-neutral">All time</div>
+      </div>
+    </div>
+
+    <!-- WITHDRAWAL FORM -->
+    <div class="dash-panel">
+      <div class="dash-panel-header">
+        <h2 class="dash-panel-title">New Withdrawal Request</h2>
+      </div>
+
+      <div class="dash-notice dash-notice-info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Minimum withdrawal is <strong>$50</strong>. Withdrawals are processed within <strong>24 hours</strong>. Network fees may apply.
+      </div>
+
+      <form class="dash-form" id="withdrawForm" novalidate style="margin-top:24px;">
+        <div class="dash-form-row">
+          <div class="form-group">
+            <label class="dash-form-label">Select Asset</label>
+            <select class="dash-form-select" id="witAsset">
+              <option value="btc">Bitcoin (BTC)</option>
+              <option value="eth">Ethereum (ETH)</option>
+              <option value="usdt-erc20">USDT (ERC-20)</option>
+              <option value="usdt-trc20">USDT (TRC-20)</option>
+              <option value="ltc">Litecoin (LTC)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="dash-form-label">Amount (USD)</label>
+            <div class="input-wrap">
+              <span class="input-icon" style="font-style:normal;font-weight:700;">$</span>
+              <input class="dash-form-input" type="number" id="witAmount" placeholder="Min $50" min="50" required/>
+            </div>
+            <span class="form-error" id="witAmountErr"></span>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:4px;">
+          <label class="dash-form-label">Your Wallet Address <span id="witNetworkLabel" style="color:var(--text-muted);font-weight:400;">(BTC)</span></label>
+          <input class="dash-form-input" type="text" id="witAddress" placeholder="Enter your receiving wallet address" required/>
+          <span class="form-error" id="witAddressErr"></span>
+          <div class="form-hint">Double-check this address. Funds sent to a wrong address cannot be recovered.</div>
+        </div>
+
+        <div class="form-group" style="margin-top:4px;">
+          <label class="dash-form-label">Withdrawal PIN <span style="color:var(--text-muted);font-weight:400;">(set in Profile)</span></label>
+          <input class="dash-form-input" type="password" id="witPin" placeholder="4-digit PIN" maxlength="4" required/>
+          <span class="form-error" id="witPinErr"></span>
+        </div>
+
+        <!-- Preview -->
+        <div class="withdraw-preview" id="witPreview" style="display:none;">
+          <div class="wit-preview-row"><span>You withdraw</span><span id="prevUsd">$0.00</span></div>
+          <div class="wit-preview-row"><span>Network fee (~1.5%)</span><span id="prevFee" style="color:var(--red);">−$0.00</span></div>
+          <div class="wit-preview-divider"></div>
+          <div class="wit-preview-row wit-preview-total"><span>You receive</span><span id="prevNet" style="color:var(--green);">$0.00</span></div>
+          <div class="wit-preview-row" style="margin-top:8px;font-size:0.82rem;color:var(--text-muted);"><span>≈ Crypto amount</span><span id="prevCrypto">0.000 BTC</span></div>
+        </div>
+
+        <button type="submit" class="btn btn-gold" style="margin-top:16px;width:100%;max-width:320px;">Submit Withdrawal</button>
+      </form>
+    </div>
+
+    <!-- WITHDRAWAL HISTORY -->
+    <div class="dash-panel">
+      <div class="dash-panel-header">
+        <h2 class="dash-panel-title">Withdrawal History</h2>
+      </div>
+      <div class="table-responsive">
+        <table id="witTable" class="dash-table display nowrap" style="width:100%">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Asset</th>
+              <th>Wallet Address</th>
+              <th>Fee</th>
+              <th>Net Amount</th>
+              <th>Status</th>
+              <th>Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2026-04-12</td><td>$500.00</td><td>BTC</td><td>bc1q...x0wlh</td><td>$7.50</td><td>$492.50</td><td><span class="badge-status badge-completed">Completed</span></td><td>WIT-20260412-001</td></tr>
+            <tr><td>2026-04-09</td><td>$400.00</td><td>USDT</td><td>TQn9...bLSE</td><td>$6.00</td><td>$394.00</td><td><span class="badge-status badge-completed">Completed</span></td><td>WIT-20260409-002</td></tr>
+            <tr><td>2026-04-07</td><td>$300.00</td><td>ETH</td><td>0x74...B5d</td><td>$4.50</td><td>$295.50</td><td><span class="badge-status badge-pending">Pending</span></td><td>WIT-20260407-003</td></tr>
+            <tr><td>2026-03-28</td><td>$650.00</td><td>BTC</td><td>bc1q...x0wlh</td><td>$9.75</td><td>$640.25</td><td><span class="badge-status badge-completed">Completed</span></td><td>WIT-20260328-004</td></tr>
+            <tr><td>2026-03-15</td><td>$200.00</td><td>LTC</td><td>LbYc...QFLY</td><td>$3.00</td><td>$197.00</td><td><span class="badge-status badge-completed">Completed</span></td><td>WIT-20260315-005</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script>
+  $(document).ready(function () {
+    $('#witTable').DataTable({
+      order: [[0, 'desc']],
+      pageLength: 5,
+      lengthMenu: [5, 10, 25],
+      language: { search: '', searchPlaceholder: 'Search withdrawals…', lengthMenu: 'Show _MENU_' }
+    });
+  });
+
+  document.getElementById('menuBtn').addEventListener('click', function () {
+    document.getElementById('sidebar').classList.toggle('sidebar-open');
+    document.getElementById('sidebarOverlay').classList.toggle('overlay-show');
+  });
+  document.getElementById('sidebarOverlay').addEventListener('click', function () {
+    document.getElementById('sidebar').classList.remove('sidebar-open');
+    this.classList.remove('overlay-show');
+  });
+
+  var rates = { btc: 62000, eth: 3400, 'usdt-erc20': 1, 'usdt-trc20': 1, ltc: 92 };
+  var tickers = { btc:'BTC', eth:'ETH', 'usdt-erc20':'USDT', 'usdt-trc20':'USDT', ltc:'LTC' };
+  var networkLabels = { btc:'(Bitcoin)', eth:'(Ethereum ERC-20)', 'usdt-erc20':'(Ethereum ERC-20)', 'usdt-trc20':'(Tron TRC-20)', ltc:'(Litecoin)' };
+
+  function updatePreview() {
+    var amt = parseFloat(document.getElementById('witAmount').value);
+    var asset = document.getElementById('witAsset').value;
+    if (!amt || amt <= 0) { document.getElementById('witPreview').style.display = 'none'; return; }
+    var fee = amt * 0.015;
+    var net = amt - fee;
+    var crypto = (net / rates[asset]).toFixed(rates[asset] === 1 ? 2 : 6);
+    document.getElementById('prevUsd').textContent = '$' + amt.toFixed(2);
+    document.getElementById('prevFee').textContent = '−$' + fee.toFixed(2);
+    document.getElementById('prevNet').textContent = '$' + net.toFixed(2);
+    document.getElementById('prevCrypto').textContent = crypto + ' ' + tickers[asset];
+    document.getElementById('witPreview').style.display = 'block';
+  }
+
+  document.getElementById('witAmount').addEventListener('input', updatePreview);
+  document.getElementById('witAsset').addEventListener('change', function() {
+    document.getElementById('witNetworkLabel').textContent = networkLabels[this.value];
+    updatePreview();
+  });
+
+  document.getElementById('withdrawForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var amt = parseFloat(document.getElementById('witAmount').value);
+    var addr = document.getElementById('witAddress').value.trim();
+    var pin = document.getElementById('witPin').value.trim();
+    var valid = true;
+
+    if (!amt || amt < 50) {
+      document.getElementById('witAmountErr').textContent = 'Minimum withdrawal is $50.';
+      valid = false;
+    } else if (amt > 4480) {
+      document.getElementById('witAmountErr').textContent = 'Exceeds available balance ($4,480.00).';
+      valid = false;
+    } else {
+      document.getElementById('witAmountErr').textContent = '';
+    }
+
+    if (!addr || addr.length < 20) {
+      document.getElementById('witAddressErr').textContent = 'Please enter a valid wallet address.';
+      valid = false;
+    } else {
+      document.getElementById('witAddressErr').textContent = '';
+    }
+
+    if (!pin || pin.length !== 4 || !/^\d{4}$/.test(pin)) {
+      document.getElementById('witPinErr').textContent = 'Please enter your 4-digit PIN.';
+      valid = false;
+    } else {
+      document.getElementById('witPinErr').textContent = '';
+    }
+
+    if (!valid) return;
+
+    var btn = e.target.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+    setTimeout(function() {
+      btn.textContent = 'Request Submitted ✓';
+      btn.style.background = 'var(--green)';
+      document.getElementById('witAmount').value = '';
+      document.getElementById('witAddress').value = '';
+      document.getElementById('witPin').value = '';
+      document.getElementById('witPreview').style.display = 'none';
+      setTimeout(function() {
+        btn.disabled = false;
+        btn.textContent = 'Submit Withdrawal';
+        btn.style.background = '';
+      }, 4000);
+    }, 1800);
+  });
+</script>
+</body>
+</html>
