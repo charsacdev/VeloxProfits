@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Users — VeloxProfits Admin</title>
   <link rel="stylesheet" href="../assets/css/style.css"/>
   <link rel="stylesheet" href="../assets/css/admin.css"/>
@@ -62,9 +61,104 @@
         </div>
       </div>
       <!-- Actions -->
-      <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
-        <button id="muSuspendBtn" class="btn-admin" onclick="modalToggleSuspend()" style="flex:1;">Suspend User</button>
-        <button class="btn-admin btn-reject" onclick="closeUserModal()" style="flex:1;">Close</button>
+      <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;">
+        <button id="muSuspendBtn" class="btn-admin btn-suspend" onclick="modalToggleSuspend()" style="flex:1;min-width:120px;">Suspend User</button>
+        <button class="btn-admin btn-reject" onclick="closeUserModal()" style="flex:1;min-width:120px;">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BALANCE ADJUSTMENT MODAL -->
+<div class="modal-overlay" id="balanceModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:600;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#0d1630;border:1px solid rgba(255,255,255,0.1);border-radius:14px;width:100%;max-width:420px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,0.07);">
+      <h3 style="color:#f1f5f9;font-size:0.95rem;font-weight:700;margin:0;">Adjust Balance</h3>
+      <button onclick="closeBalanceModal()" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#94a3b8;width:30px;height:30px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+    <div style="padding:22px;">
+      <!-- User name indicator -->
+      <div style="font-size:0.82rem;color:#64748b;margin-bottom:16px;">Adjusting balance for: <strong id="baUserName" style="color:#f1f5f9;"></strong></div>
+      <div style="display:flex;gap:6px;margin-bottom:14px;">
+        <button onclick="setAdjustMode('topup')" id="modeTopup" class="btn-admin btn-approve" style="flex:1;justify-content:center;padding:10px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="17 11 12 6 7 11"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+          Top Up
+        </button>
+        <button onclick="setAdjustMode('deduct')" id="modeDeduct" class="btn-admin" style="flex:1;justify-content:center;padding:10px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="17 13 12 18 7 13"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+          Deduct / Penalty
+        </button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <label style="font-size:0.75rem;color:#94a3b8;font-weight:600;display:block;margin-bottom:6px;">Amount (USD)</label>
+          <input id="baAmount" type="number" min="0" step="0.01" placeholder="0.00" class="filter-input" style="width:100%;box-sizing:border-box;padding:10px 12px;font-size:0.88rem;"/>
+        </div>
+        <div>
+          <label style="font-size:0.75rem;color:#94a3b8;font-weight:600;display:block;margin-bottom:6px;">Reason (optional)</label>
+          <input id="baReason" type="text" placeholder="e.g. Bonus reward / Penalty for fraud" class="filter-input" style="width:100%;box-sizing:border-box;padding:10px 12px;font-size:0.88rem;"/>
+        </div>
+        <div id="baMsg" style="font-size:0.78rem;display:none;padding:8px 12px;border-radius:7px;"></div>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button onclick="applyAdjustment()" class="btn-admin btn-gold" style="flex:1;padding:11px;justify-content:center;font-size:0.88rem;">Apply</button>
+          <button onclick="closeBalanceModal()" class="btn-admin" style="flex:1;padding:11px;justify-content:center;font-size:0.88rem;">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ASSIGN PLAN MODAL -->
+<div class="modal-overlay" id="planModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:600;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#0d1630;border:1px solid rgba(255,255,255,0.1);border-radius:14px;width:100%;max-width:420px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,0.07);">
+      <h3 style="color:#f1f5f9;font-size:0.95rem;font-weight:700;margin:0;">Assign Investment Plan</h3>
+      <button onclick="closePlanModal()" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#94a3b8;width:30px;height:30px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+    <div style="padding:22px;">
+      <div style="font-size:0.82rem;color:#64748b;margin-bottom:16px;">Setting plan for: <strong id="plUserName" style="color:#f1f5f9;"></strong></div>
+      <!-- Plan cards -->
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;" id="planCards">
+        <label class="plan-radio-card" data-val="None">
+          <input type="radio" name="planChoice" value="None" style="display:none;"/>
+          <div class="plan-radio-inner">
+            <div style="font-weight:700;color:#64748b;">No Plan</div>
+            <div style="font-size:0.72rem;color:#475569;">Remove current plan</div>
+          </div>
+        </label>
+        <label class="plan-radio-card" data-val="Silver">
+          <input type="radio" name="planChoice" value="Silver" style="display:none;"/>
+          <div class="plan-radio-inner">
+            <div style="font-weight:700;color:#cbd5e1;">Silver Package</div>
+            <div style="font-size:0.72rem;color:#64748b;">20% return · after 48 hours · $50 – $99</div>
+          </div>
+        </label>
+        <label class="plan-radio-card" data-val="Gold">
+          <input type="radio" name="planChoice" value="Gold" style="display:none;"/>
+          <div class="plan-radio-inner">
+            <div style="font-weight:700;color:#f0b429;">Gold Package</div>
+            <div style="font-size:0.72rem;color:#64748b;">50% return · after 72 hours · $100 – $499</div>
+          </div>
+        </label>
+        <label class="plan-radio-card" data-val="Platinum">
+          <input type="radio" name="planChoice" value="Platinum" style="display:none;"/>
+          <div class="plan-radio-inner">
+            <div style="font-weight:700;color:#a78bfa;">Platinum Package</div>
+            <div style="font-size:0.72rem;color:#64748b;">100% return · after 96 hours · $500 – $4,999</div>
+          </div>
+        </label>
+        <label class="plan-radio-card" data-val="Elite">
+          <input type="radio" name="planChoice" value="Elite" style="display:none;"/>
+          <div class="plan-radio-inner">
+            <div style="font-weight:700;color:#f87171;">Elite Package 👑</div>
+            <div style="font-size:0.72rem;color:#64748b;">200% return · after 120 hours · $5,000+</div>
+          </div>
+        </label>
+      </div>
+      <div id="plMsg" style="font-size:0.78rem;display:none;padding:8px 12px;border-radius:7px;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:8px;">
+        <button onclick="applyPlan()" class="btn-admin btn-gold" style="flex:1;padding:11px;justify-content:center;font-size:0.88rem;">Assign Plan</button>
+        <button onclick="closePlanModal()" class="btn-admin" style="flex:1;padding:11px;justify-content:center;font-size:0.88rem;">Cancel</button>
       </div>
     </div>
   </div>
@@ -92,6 +186,10 @@
       Users
     </a>
     <div class="sidebar-section">Finance</div>
+    <a href="active-investments.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      Active Investments
+    </a>
     <a href="deposits.html" class="sidebar-link">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m0 0l-4-4m4 4l4-4"/><path d="M3 18h18"/></svg>
       Deposits
@@ -148,43 +246,43 @@
           <tbody>
             <tr data-name="John Doe" data-email="johndoe@email.com" data-balance="$12,480" data-plan="Gold" data-deposited="$18,000" data-withdrawn="$1,200" data-phone="+1 555 001 0001" data-country="United States" data-joined="Mar 10, 2026" data-lastlogin="Apr 17, 2026" data-status="Active">
               <td>001</td><td><div class="td-user"><div class="td-avatar">JD</div><div><div class="td-name">John Doe</div><div class="td-email">johndoe@email.com</div></div></div></td><td>$12,480</td><td>$18,000</td><td>$1,200</td><td>Gold</td><td>Mar 10, 2026</td><td><span class="badge badge-active">Active</span></td>
-              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button></div></td>
+              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button><button class="btn-admin btn-view" onclick="openBalanceModal(this)">Adjust Balance</button><button class="btn-admin btn-gold" onclick="openPlanModal(this)">Assign Plan</button></div></td>
             </tr>
             <tr data-name="Sarah Mitchell" data-email="sarah@email.com" data-balance="$34,200" data-plan="Platinum" data-deposited="$50,000" data-withdrawn="$8,400" data-phone="+1 555 002 0002" data-country="Canada" data-joined="Feb 28, 2026" data-lastlogin="Apr 16, 2026" data-status="Active">
               <td>002</td><td><div class="td-user"><div class="td-avatar">SM</div><div><div class="td-name">Sarah Mitchell</div><div class="td-email">sarah@email.com</div></div></div></td><td>$34,200</td><td>$50,000</td><td>$8,400</td><td>Platinum</td><td>Feb 28, 2026</td><td><span class="badge badge-active">Active</span></td>
-              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button></div></td>
+              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button><button class="btn-admin btn-view" onclick="openBalanceModal(this)">Adjust Balance</button><button class="btn-admin btn-gold" onclick="openPlanModal(this)">Assign Plan</button></div></td>
             </tr>
             <tr data-name="Ryan Kim" data-email="ryan@email.com" data-balance="$4,800" data-plan="Silver" data-deposited="$6,000" data-withdrawn="$420" data-phone="+1 555 003 0003" data-country="United States" data-joined="Mar 15, 2026" data-lastlogin="Apr 15, 2026" data-status="Active">
               <td>003</td><td><div class="td-user"><div class="td-avatar">RK</div><div><div class="td-name">Ryan Kim</div><div class="td-email">ryan@email.com</div></div></div></td><td>$4,800</td><td>$6,000</td><td>$420</td><td>Silver</td><td>Mar 15, 2026</td><td><span class="badge badge-active">Active</span></td>
-              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button></div></td>
+              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button><button class="btn-admin btn-view" onclick="openBalanceModal(this)">Adjust Balance</button><button class="btn-admin btn-gold" onclick="openPlanModal(this)">Assign Plan</button></div></td>
             </tr>
             <tr data-name="Amy Lee" data-email="amy@email.com" data-balance="$0" data-plan="None" data-deposited="$2,500" data-withdrawn="$2,500" data-phone="+1 555 004 0004" data-country="Australia" data-joined="Jan 5, 2026" data-lastlogin="Mar 2, 2026" data-status="Suspended">
               <td>004</td><td><div class="td-user"><div class="td-avatar">AL</div><div><div class="td-name">Amy Lee</div><div class="td-email">amy@email.com</div></div></div></td><td>$0</td><td>$2,500</td><td>$2,500</td><td>—</td><td>Jan 5, 2026</td><td><span class="badge badge-suspended">Suspended</span></td>
-              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-approve" onclick="toggleSuspend(this)">Unsuspend</button></div></td>
+              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-approve" onclick="toggleSuspend(this)">Unsuspend</button><button class="btn-admin btn-view" onclick="openBalanceModal(this)">Adjust Balance</button><button class="btn-admin btn-gold" onclick="openPlanModal(this)">Assign Plan</button></div></td>
             </tr>
             <tr data-name="Tom Wilson" data-email="tom@email.com" data-balance="$62,000" data-plan="Platinum" data-deposited="$80,000" data-withdrawn="$12,000" data-phone="+44 7700 000005" data-country="United Kingdom" data-joined="Dec 20, 2025" data-lastlogin="Apr 17, 2026" data-status="Active">
               <td>005</td><td><div class="td-user"><div class="td-avatar">TW</div><div><div class="td-name">Tom Wilson</div><div class="td-email">tom@email.com</div></div></div></td><td>$62,000</td><td>$80,000</td><td>$12,000</td><td>Platinum</td><td>Dec 20, 2025</td><td><span class="badge badge-active">Active</span></td>
-              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button></div></td>
+              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button><button class="btn-admin btn-view" onclick="openBalanceModal(this)">Adjust Balance</button><button class="btn-admin btn-gold" onclick="openPlanModal(this)">Assign Plan</button></div></td>
             </tr>
             <tr data-name="Olivia Brown" data-email="olivia@email.com" data-balance="$9,100" data-plan="Gold" data-deposited="$12,000" data-withdrawn="$1,800" data-phone="+61 400 000 006" data-country="Australia" data-joined="Mar 22, 2026" data-lastlogin="Apr 16, 2026" data-status="Active">
               <td>006</td><td><div class="td-user"><div class="td-avatar">OB</div><div><div class="td-name">Olivia Brown</div><div class="td-email">olivia@email.com</div></div></div></td><td>$9,100</td><td>$12,000</td><td>$1,800</td><td>Gold</td><td>Mar 22, 2026</td><td><span class="badge badge-active">Active</span></td>
-              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button></div></td>
+              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button><button class="btn-admin btn-view" onclick="openBalanceModal(this)">Adjust Balance</button><button class="btn-admin btn-gold" onclick="openPlanModal(this)">Assign Plan</button></div></td>
             </tr>
             <tr data-name="Michael Park" data-email="michael@email.com" data-balance="$1,800" data-plan="Starter" data-deposited="$2,000" data-withdrawn="$0" data-phone="+1 555 007 0007" data-country="United States" data-joined="Apr 1, 2026" data-lastlogin="Apr 14, 2026" data-status="Active">
               <td>007</td><td><div class="td-user"><div class="td-avatar">MP</div><div><div class="td-name">Michael Park</div><div class="td-email">michael@email.com</div></div></div></td><td>$1,800</td><td>$2,000</td><td>$0</td><td>Starter</td><td>Apr 1, 2026</td><td><span class="badge badge-active">Active</span></td>
-              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button></div></td>
+              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button><button class="btn-admin btn-view" onclick="openBalanceModal(this)">Adjust Balance</button><button class="btn-admin btn-gold" onclick="openPlanModal(this)">Assign Plan</button></div></td>
             </tr>
             <tr data-name="Charlotte Jones" data-email="charlotte@email.com" data-balance="$28,500" data-plan="Platinum" data-deposited="$35,000" data-withdrawn="$4,200" data-phone="+49 151 0000 0008" data-country="Germany" data-joined="Feb 14, 2026" data-lastlogin="Apr 17, 2026" data-status="Active">
               <td>008</td><td><div class="td-user"><div class="td-avatar">CJ</div><div><div class="td-name">Charlotte Jones</div><div class="td-email">charlotte@email.com</div></div></div></td><td>$28,500</td><td>$35,000</td><td>$4,200</td><td>Platinum</td><td>Feb 14, 2026</td><td><span class="badge badge-active">Active</span></td>
-              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button></div></td>
+              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button><button class="btn-admin btn-view" onclick="openBalanceModal(this)">Adjust Balance</button><button class="btn-admin btn-gold" onclick="openPlanModal(this)">Assign Plan</button></div></td>
             </tr>
             <tr data-name="Benjamin Ford" data-email="ben@email.com" data-balance="$0" data-plan="None" data-deposited="$500" data-withdrawn="$500" data-phone="+1 555 009 0009" data-country="United States" data-joined="Mar 30, 2026" data-lastlogin="Apr 2, 2026" data-status="Suspended">
               <td>009</td><td><div class="td-user"><div class="td-avatar">BF</div><div><div class="td-name">Benjamin Ford</div><div class="td-email">ben@email.com</div></div></div></td><td>$0</td><td>$500</td><td>$500</td><td>—</td><td>Mar 30, 2026</td><td><span class="badge badge-suspended">Suspended</span></td>
-              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-approve" onclick="toggleSuspend(this)">Unsuspend</button></div></td>
+              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-approve" onclick="toggleSuspend(this)">Unsuspend</button><button class="btn-admin btn-view" onclick="openBalanceModal(this)">Adjust Balance</button><button class="btn-admin btn-gold" onclick="openPlanModal(this)">Assign Plan</button></div></td>
             </tr>
             <tr data-name="Noah Miller" data-email="noah@email.com" data-balance="$7,200" data-plan="Silver" data-deposited="$9,000" data-withdrawn="$600" data-phone="+1 555 010 0010" data-country="United States" data-joined="Mar 8, 2026" data-lastlogin="Apr 15, 2026" data-status="Active">
               <td>010</td><td><div class="td-user"><div class="td-avatar">NM</div><div><div class="td-name">Noah Miller</div><div class="td-email">noah@email.com</div></div></div></td><td>$7,200</td><td>$9,000</td><td>$600</td><td>Silver</td><td>Mar 8, 2026</td><td><span class="badge badge-active">Active</span></td>
-              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button></div></td>
+              <td><div class="td-actions"><button class="btn-admin btn-view" onclick="openUserModal(this)">View</button><button class="btn-admin btn-suspend" onclick="toggleSuspend(this)">Suspend</button><button class="btn-admin btn-view" onclick="openBalanceModal(this)">Adjust Balance</button><button class="btn-admin btn-gold" onclick="openPlanModal(this)">Assign Plan</button></div></td>
             </tr>
           </tbody>
         </table>
@@ -218,17 +316,17 @@
   });
 
   var currentRow = null;
+  var adjustMode = 'topup';
 
+  /* ── User detail modal ── */
   function openUserModal(btn) {
     currentRow = btn.closest('tr');
     var d = currentRow.dataset;
     var isSuspended = d.status === 'Suspended';
-
-    // Initials from name
     var initials = d.name.split(' ').map(function(w){ return w[0]; }).join('').slice(0,2);
-    document.getElementById('muAvatar').textContent = initials;
-    document.getElementById('muName').textContent = d.name;
-    document.getElementById('muEmail').textContent = d.email;
+    document.getElementById('muAvatar').textContent    = initials;
+    document.getElementById('muName').textContent      = d.name;
+    document.getElementById('muEmail').textContent     = d.email;
     document.getElementById('muStatusBadge').innerHTML = isSuspended
       ? '<span class="badge badge-suspended">Suspended</span>'
       : '<span class="badge badge-active">Active</span>';
@@ -240,7 +338,6 @@
     document.getElementById('muCountry').textContent   = d.country;
     document.getElementById('muJoined').textContent    = d.joined;
     document.getElementById('muLastLogin').textContent = d.lastlogin;
-
     var suspBtn = document.getElementById('muSuspendBtn');
     if (isSuspended) {
       suspBtn.textContent = 'Unsuspend User';
@@ -249,9 +346,7 @@
       suspBtn.textContent = 'Suspend User';
       suspBtn.className = 'btn-admin btn-suspend';
     }
-
-    var modal = document.getElementById('userModal');
-    modal.style.display = 'flex';
+    document.getElementById('userModal').style.display = 'flex';
   }
 
   function closeUserModal() {
@@ -259,10 +354,99 @@
     currentRow = null;
   }
 
+  /* ── Balance adjustment modal ── */
+  function openBalanceModal(btn) {
+    currentRow = btn.closest('tr');
+    document.getElementById('baUserName').textContent = currentRow.dataset.name;
+    document.getElementById('baAmount').value = '';
+    document.getElementById('baReason').value = '';
+    document.getElementById('baMsg').style.display = 'none';
+    setAdjustMode('topup');
+    document.getElementById('balanceModal').style.display = 'flex';
+  }
+
+  function closeBalanceModal() {
+    document.getElementById('balanceModal').style.display = 'none';
+  }
+
+  function setAdjustMode(mode) {
+    adjustMode = mode;
+    document.getElementById('modeTopup').className = mode === 'topup'
+      ? 'btn-admin btn-approve' : 'btn-admin';
+    document.getElementById('modeDeduct').className = mode === 'deduct'
+      ? 'btn-admin btn-reject' : 'btn-admin';
+  }
+
+  function applyAdjustment() {
+    if (!currentRow) return;
+    var amt = parseFloat(document.getElementById('baAmount').value);
+    if (!amt || amt <= 0) return;
+    var bal = parseFloat(currentRow.dataset.balance.replace(/[$,]/g, '')) || 0;
+    bal = adjustMode === 'topup' ? bal + amt : Math.max(0, bal - amt);
+    var newBal = '$' + bal.toLocaleString('en', {minimumFractionDigits: 0, maximumFractionDigits: 2});
+    currentRow.dataset.balance = newBal;
+    currentRow.cells[2].textContent = newBal;
+    dtTable.row(currentRow).invalidate().draw(false);
+    var msg = document.getElementById('baMsg');
+    msg.textContent = (adjustMode === 'topup' ? '✓ Added $' : '✓ Deducted $') + amt.toLocaleString('en') + ' successfully.';
+    msg.style.background = adjustMode === 'topup' ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)';
+    msg.style.color = adjustMode === 'topup' ? '#34d399' : '#f87171';
+    msg.style.display = 'block';
+    document.getElementById('baAmount').value = '';
+    document.getElementById('baReason').value = '';
+    setTimeout(closeBalanceModal, 1800);
+  }
+
+  /* ── Assign plan modal ── */
+  function openPlanModal(btn) {
+    currentRow = btn.closest('tr');
+    document.getElementById('plUserName').textContent = currentRow.dataset.name;
+    document.getElementById('plMsg').style.display = 'none';
+    // Select current plan card
+    var cur = currentRow.dataset.plan || 'None';
+    document.querySelectorAll('#planCards .plan-radio-card').forEach(function(card) {
+      var val = card.dataset.val;
+      var radio = card.querySelector('input[type=radio]');
+      radio.checked = val === cur;
+      card.classList.toggle('plan-radio-selected', val === cur);
+    });
+    document.getElementById('planModal').style.display = 'flex';
+  }
+
+  function closePlanModal() {
+    document.getElementById('planModal').style.display = 'none';
+  }
+
+  function applyPlan() {
+    if (!currentRow) return;
+    var chosen = document.querySelector('#planCards input[name=planChoice]:checked');
+    if (!chosen) return;
+    var plan = chosen.value;
+    currentRow.dataset.plan = plan;
+    currentRow.cells[5].textContent = plan === 'None' ? '—' : plan;
+    document.getElementById('muPlan').textContent = plan === 'None' ? '—' : plan;
+    dtTable.row(currentRow).invalidate().draw(false);
+    var msg = document.getElementById('plMsg');
+    msg.textContent = '✓ Plan updated to ' + (plan === 'None' ? 'No Plan' : plan) + '.';
+    msg.style.background = 'rgba(16,185,129,0.1)';
+    msg.style.color = '#34d399';
+    msg.style.display = 'block';
+    setTimeout(closePlanModal, 1600);
+  }
+
+  // Plan card click highlight
+  document.querySelectorAll('#planCards .plan-radio-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      document.querySelectorAll('#planCards .plan-radio-card').forEach(function(c) {
+        c.classList.remove('plan-radio-selected');
+      });
+      card.classList.add('plan-radio-selected');
+    });
+  });
+
   function modalToggleSuspend() {
     if (!currentRow) return;
     toggleSuspend(currentRow.querySelector('.btn-admin:not(.btn-view)'));
-    // Refresh modal status
     var isSuspended = currentRow.dataset.status === 'Suspended';
     document.getElementById('muStatusBadge').innerHTML = isSuspended
       ? '<span class="badge badge-suspended">Suspended</span>'
@@ -272,9 +456,9 @@
     suspBtn.className = isSuspended ? 'btn-admin btn-approve' : 'btn-admin btn-suspend';
   }
 
-  document.getElementById('userModal').addEventListener('click', function(e) {
-    if (e.target === this) closeUserModal();
-  });
+  document.getElementById('userModal').addEventListener('click', function(e) { if (e.target === this) closeUserModal(); });
+  document.getElementById('balanceModal').addEventListener('click', function(e) { if (e.target === this) closeBalanceModal(); });
+  document.getElementById('planModal').addEventListener('click', function(e) { if (e.target === this) closePlanModal(); });
 
   function toggleSuspend(btn) {
     var row = btn.closest('tr');

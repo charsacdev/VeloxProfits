@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Deposit — VeloxProfits</title>
   <link rel="stylesheet" href="../assets/css/style.css"/>
   <link rel="stylesheet" href="../assets/css/dashboard.css"/>
@@ -64,20 +63,20 @@
 
     <div class="modal-plan-stats">
       <div class="modal-stat">
-        <div class="modal-stat-label">Daily ROI</div>
-        <div class="modal-stat-val" id="modalRoi" style="color:var(--gold);">3.5%</div>
+        <div class="modal-stat-label">Return</div>
+        <div class="modal-stat-val" id="modalRoi" style="color:var(--gold);">50%</div>
       </div>
       <div class="modal-stat">
-        <div class="modal-stat-label">Duration</div>
-        <div class="modal-stat-val" id="modalDays">30 days</div>
+        <div class="modal-stat-label">Payout After</div>
+        <div class="modal-stat-val" id="modalDays">72 hours</div>
       </div>
       <div class="modal-stat">
         <div class="modal-stat-label">Min Deposit</div>
-        <div class="modal-stat-val" id="modalMin">$5,000</div>
+        <div class="modal-stat-val" id="modalMin">$100</div>
       </div>
       <div class="modal-stat">
         <div class="modal-stat-label">Max Deposit</div>
-        <div class="modal-stat-val" id="modalMax">$19,999</div>
+        <div class="modal-stat-val" id="modalMax">$499</div>
       </div>
     </div>
 
@@ -124,51 +123,51 @@
         <h2 class="dash-panel-title">Choose an Investment Plan</h2>
       </div>
       <div class="plan-cards">
-        <div class="plan-select-card" data-plan="Starter" data-min="100" data-max="999" data-roi="1.5" data-days="15">
-          <div class="plan-select-badge">Starter</div>
-          <div class="plan-select-roi">1.5%<span>/day</span></div>
-          <div class="plan-select-range">$100 – $999</div>
-          <div class="plan-select-duration">15 Days</div>
-          <div class="plan-select-features">
-            <div>✓ Daily payouts</div>
-            <div>✓ Capital returned</div>
-            <div>✓ 24/7 support</div>
-          </div>
-          <button class="btn btn-ghost plan-select-btn" type="button">Select Plan</button>
-        </div>
-        <div class="plan-select-card" data-plan="Silver" data-min="1000" data-max="4999" data-roi="2.5" data-days="20">
+        <div class="plan-select-card" data-plan="Silver" data-min="50" data-max="99" data-roi="20" data-hours="48">
           <div class="plan-select-badge plan-badge-silver">Silver</div>
-          <div class="plan-select-roi">2.5%<span>/day</span></div>
-          <div class="plan-select-range">$1,000 – $4,999</div>
-          <div class="plan-select-duration">20 Days</div>
+          <div class="plan-select-roi">20%<span> return</span></div>
+          <div class="plan-select-range">$50 – $99</div>
+          <div class="plan-select-duration">After 48 Hours</div>
           <div class="plan-select-features">
-            <div>✓ Daily payouts</div>
-            <div>✓ Capital returned</div>
-            <div>✓ Priority support</div>
+            <div>✓ Instant withdrawals</div>
+            <div>✓ Principal returned</div>
+            <div>✓ Unlimited deposits</div>
           </div>
           <button class="btn btn-ghost plan-select-btn" type="button">Select Plan</button>
         </div>
-        <div class="plan-select-card plan-card-featured" data-plan="Gold" data-min="5000" data-max="19999" data-roi="3.5" data-days="30">
+        <div class="plan-select-card plan-card-featured" data-plan="Gold" data-min="100" data-max="499" data-roi="50" data-hours="72">
           <div class="plan-select-badge plan-badge-gold">Gold ★</div>
-          <div class="plan-select-roi">3.5%<span>/day</span></div>
-          <div class="plan-select-range">$5,000 – $19,999</div>
-          <div class="plan-select-duration">30 Days</div>
+          <div class="plan-select-roi">50%<span> return</span></div>
+          <div class="plan-select-range">$100 – $499</div>
+          <div class="plan-select-duration">After 72 Hours</div>
           <div class="plan-select-features">
-            <div>✓ Daily payouts</div>
-            <div>✓ Capital returned</div>
-            <div>✓ Dedicated manager</div>
+            <div>✓ Instant withdrawals</div>
+            <div>✓ Principal returned</div>
+            <div>✓ Unlimited deposits</div>
           </div>
           <button class="btn btn-gold plan-select-btn" type="button">Select Plan</button>
         </div>
-        <div class="plan-select-card" data-plan="Platinum" data-min="20000" data-max="999999" data-roi="5.0" data-days="45">
+        <div class="plan-select-card" data-plan="Platinum" data-min="500" data-max="4999" data-roi="100" data-hours="96">
           <div class="plan-select-badge plan-badge-platinum">Platinum</div>
-          <div class="plan-select-roi">5.0%<span>/day</span></div>
-          <div class="plan-select-range">$20,000+</div>
-          <div class="plan-select-duration">45 Days</div>
+          <div class="plan-select-roi">100%<span> return</span></div>
+          <div class="plan-select-range">$500 – $4,999</div>
+          <div class="plan-select-duration">After 96 Hours</div>
           <div class="plan-select-features">
-            <div>✓ Daily payouts</div>
-            <div>✓ Capital returned</div>
-            <div>✓ VIP concierge</div>
+            <div>✓ Instant withdrawals</div>
+            <div>✓ Principal returned</div>
+            <div>✓ Unlimited deposits</div>
+          </div>
+          <button class="btn btn-ghost plan-select-btn" type="button">Select Plan</button>
+        </div>
+        <div class="plan-select-card" data-plan="Elite" data-min="5000" data-max="999999999" data-roi="200" data-hours="120">
+          <div class="plan-select-badge" style="background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;">Elite 👑</div>
+          <div class="plan-select-roi">200%<span> return</span></div>
+          <div class="plan-select-range">$5,000+</div>
+          <div class="plan-select-duration">After 120 Hours</div>
+          <div class="plan-select-features">
+            <div>✓ Instant withdrawals</div>
+            <div>✓ Principal returned</div>
+            <div>✓ Unlimited deposits</div>
           </div>
           <button class="btn btn-ghost plan-select-btn" type="button">Select Plan</button>
         </div>
@@ -195,12 +194,12 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>2026-04-17</td><td>Gold</td><td>$5,000.00</td><td>BTC</td><td>3.5%/day</td><td>30 days</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260417-001</td></tr>
-            <tr><td>2026-04-15</td><td>Silver</td><td>$3,000.00</td><td>USDT</td><td>2.5%/day</td><td>20 days</td><td><span class="badge-status badge-processing">Processing</span></td><td>DEP-20260415-002</td></tr>
-            <tr><td>2026-04-11</td><td>Starter</td><td>$1,000.00</td><td>ETH</td><td>1.5%/day</td><td>15 days</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260411-003</td></tr>
-            <tr><td>2026-04-08</td><td>Silver</td><td>$2,500.00</td><td>LTC</td><td>2.5%/day</td><td>20 days</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260408-004</td></tr>
-            <tr><td>2026-03-25</td><td>Platinum</td><td>$20,000.00</td><td>BTC</td><td>5.0%/day</td><td>45 days</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260325-005</td></tr>
-            <tr><td>2026-03-10</td><td>Gold</td><td>$7,500.00</td><td>USDT</td><td>3.5%/day</td><td>30 days</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260310-006</td></tr>
+            <tr><td>2026-04-17</td><td>Gold</td><td>$200.00</td><td>BTC</td><td>50%</td><td>72 hours</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260417-001</td></tr>
+            <tr><td>2026-04-15</td><td>Silver</td><td>$75.00</td><td>USDT</td><td>20%</td><td>48 hours</td><td><span class="badge-status badge-processing">Processing</span></td><td>DEP-20260415-002</td></tr>
+            <tr><td>2026-04-11</td><td>Platinum</td><td>$1,000.00</td><td>ETH</td><td>100%</td><td>96 hours</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260411-003</td></tr>
+            <tr><td>2026-04-08</td><td>Silver</td><td>$99.00</td><td>LTC</td><td>20%</td><td>48 hours</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260408-004</td></tr>
+            <tr><td>2026-03-25</td><td>Elite</td><td>$10,000.00</td><td>BTC</td><td>200%</td><td>120 hours</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260325-005</td></tr>
+            <tr><td>2026-03-10</td><td>Gold</td><td>$499.00</td><td>USDT</td><td>50%</td><td>72 hours</td><td><span class="badge-status badge-completed">Completed</span></td><td>DEP-20260310-006</td></tr>
           </tbody>
         </table>
       </div>
@@ -243,16 +242,16 @@
         min:   parseFloat(card.dataset.min),
         max:   parseFloat(card.dataset.max),
         roi:   parseFloat(card.dataset.roi),
-        days:  parseInt(card.dataset.days)
+        hours: parseInt(card.dataset.hours)
       };
 
       document.getElementById('modalBadge').textContent = currentPlan.name;
-      document.getElementById('modalTitle').textContent = currentPlan.name + ' Plan';
+      document.getElementById('modalTitle').textContent = currentPlan.name + ' Package';
       document.getElementById('modalSubtitle').textContent =
-        currentPlan.roi + '% daily · ' + currentPlan.days + ' days · ' +
-        '$' + currentPlan.min.toLocaleString() + (currentPlan.max < 999999 ? ' – $' + currentPlan.max.toLocaleString() : '+');
+        currentPlan.roi + '% return · after ' + currentPlan.hours + ' hours · ' +
+        '$' + currentPlan.min.toLocaleString() + (currentPlan.max < 999999999 ? ' – $' + currentPlan.max.toLocaleString() : '+');
       document.getElementById('modalRoi').textContent   = currentPlan.roi + '%';
-      document.getElementById('modalDays').textContent  = currentPlan.days + ' days';
+      document.getElementById('modalDays').textContent  = currentPlan.hours + ' hours';
       document.getElementById('modalMin').textContent   = '$' + currentPlan.min.toLocaleString();
       document.getElementById('modalMax').textContent   = currentPlan.max < 999999 ? '$' + currentPlan.max.toLocaleString() : 'Unlimited';
       document.getElementById('modalAmount').value      = '';
@@ -273,11 +272,11 @@
   document.getElementById('modalAmount').addEventListener('input', function() {
     var amt = parseFloat(this.value);
     if (currentPlan && amt > 0) {
-      var daily = (amt * currentPlan.roi / 100).toFixed(2);
-      var total = (amt + amt * currentPlan.roi / 100 * currentPlan.days).toFixed(2);
+      var profit = (amt * currentPlan.roi / 100).toFixed(2);
+      var total  = (amt + parseFloat(profit)).toFixed(2);
       document.getElementById('modalEarnPreview').textContent =
-        'Est. daily return: $' + parseFloat(daily).toLocaleString('en-US', {minimumFractionDigits:2}) +
-        ' · Total after ' + currentPlan.days + ' days: $' + parseFloat(total).toLocaleString('en-US', {minimumFractionDigits:2});
+        'Profit: $' + parseFloat(profit).toLocaleString('en-US', {minimumFractionDigits:2}) +
+        ' · Total payout after ' + currentPlan.hours + ' hours: $' + parseFloat(total).toLocaleString('en-US', {minimumFractionDigits:2});
     } else {
       document.getElementById('modalEarnPreview').textContent = '';
     }
@@ -291,7 +290,7 @@
       err.textContent = 'Minimum deposit for this plan is $' + currentPlan.min.toLocaleString();
       return;
     }
-    if (currentPlan.max < 999999 && amt > currentPlan.max) {
+    if (currentPlan.max < 999999999 && amt > currentPlan.max) {
       err.textContent = 'Maximum deposit for this plan is $' + currentPlan.max.toLocaleString();
       return;
     }
@@ -300,7 +299,7 @@
     sessionStorage.setItem('vp_deposit', JSON.stringify({
       plan:   currentPlan.name,
       roi:    currentPlan.roi,
-      days:   currentPlan.days,
+      hours:  currentPlan.hours,
       amount: amt,
       asset:  document.getElementById('modalAsset').value
     }));

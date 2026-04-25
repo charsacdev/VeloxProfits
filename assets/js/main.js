@@ -276,22 +276,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const calcForm = document.getElementById('calcForm');
   if (calcForm) {
     const plans = {
-      starter: { rate: 0.05, days: 20, min: 100, max: 999 },
-      silver:  { rate: 0.07, days: 25, min: 1000, max: 4999 },
-      gold:    { rate: 0.10, days: 30, min: 5000, max: 19999 },
-      vip:     { rate: 0.15, days: 40, min: 20000, max: 100000 },
+      silver:   { rate: 0.20, hours: 48,  label: '20%' },
+      gold:     { rate: 0.50, hours: 72,  label: '50%' },
+      platinum: { rate: 1.00, hours: 96,  label: '100%' },
+      elite:    { rate: 2.00, hours: 120, label: '200%' },
     };
     function calculate() {
       const planKey  = document.getElementById('calcPlan').value;
       const amount   = parseFloat(document.getElementById('calcAmount').value) || 0;
       const plan     = plans[planKey];
-      const daily    = amount * plan.rate;
-      const total    = daily * plan.days;
-      const profit   = total - amount;
-      document.getElementById('calcDaily').textContent  = '$' + daily.toFixed(2);
+      const profit   = amount * plan.rate;
+      const total    = amount + profit;
+      document.getElementById('calcDaily').textContent  = plan.label;
       document.getElementById('calcTotal').textContent  = '$' + total.toFixed(2);
       document.getElementById('calcProfit').textContent = '$' + profit.toFixed(2);
-      document.getElementById('calcDays').textContent   = plan.days + ' days';
+      document.getElementById('calcDays').textContent   = plan.hours + ' hours';
     }
     calcForm.querySelectorAll('input, select').forEach(el => el.addEventListener('input', calculate));
     calculate();

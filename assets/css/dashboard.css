@@ -390,6 +390,7 @@ table.dataTable tbody tr td {
   border-bottom: 1px solid rgba(255,255,255,0.05);
   background: none !important;
   box-shadow: none !important;
+  white-space: nowrap;
 }
 table.dataTable tbody tr:last-child td { border-bottom: none; }
 table.dataTable tbody tr:hover td { background: rgba(255,255,255,0.02) !important; }

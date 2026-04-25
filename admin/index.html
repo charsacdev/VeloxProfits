@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Admin Dashboard — VeloxProfits</title>
   <link rel="stylesheet" href="../assets/css/style.css"/>
   <link rel="stylesheet" href="../assets/css/admin.css"/>
@@ -36,6 +35,10 @@
       <span style="margin-left:auto;background:rgba(239,68,68,0.15);color:#f87171;font-size:0.65rem;font-weight:700;padding:1px 7px;border-radius:20px;">248</span>
     </a>
     <div class="sidebar-section">Finance</div>
+    <a href="active-investments.html" class="sidebar-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      Active Investments
+    </a>
     <a href="deposits.html" class="sidebar-link">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m0 0l-4-4m4 4l4-4"/><path d="M3 18h18"/></svg>
       Deposits
@@ -136,6 +139,83 @@
           <div class="quick-stat-val" style="color:#34d399;">204</div>
           <div class="quick-stat-label">Active Investors</div>
         </div>
+      </div>
+    </div>
+
+    <!-- ACTIVE INVESTMENTS -->
+    <div class="admin-panel">
+      <div class="admin-panel-header">
+        <h2 class="admin-panel-title">Active Investments</h2>
+        <span style="font-size:0.75rem;color:#64748b;padding:4px 10px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:20px;color:#34d399;">204 running</span>
+      </div>
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr><th>User</th><th>Plan</th><th>Amount</th><th>Daily ROI</th><th>Started</th><th>Days Left</th><th>Earned So Far</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="td-user"><div class="td-avatar">TW</div><div><div class="td-name">Tom Wilson</div><div class="td-email">tom@email.com</div></div></div></td>
+              <td><span style="color:#f0b429;font-weight:600;">Platinum</span></td>
+              <td><strong style="color:#f1f5f9;">$25,000</strong></td>
+              <td>5.0%/day</td>
+              <td style="color:#64748b;">Apr 1, 2026</td>
+              <td><span style="color:#34d399;font-weight:600;">20 days</span></td>
+              <td style="color:#34d399;">+$12,500</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-user"><div class="td-avatar">SM</div><div><div class="td-name">Sarah Mitchell</div><div class="td-email">sarah@email.com</div></div></div></td>
+              <td><span style="color:#f0b429;font-weight:600;">Platinum</span></td>
+              <td><strong style="color:#f1f5f9;">$20,000</strong></td>
+              <td>5.0%/day</td>
+              <td style="color:#64748b;">Apr 5, 2026</td>
+              <td><span style="color:#34d399;font-weight:600;">24 days</span></td>
+              <td style="color:#34d399;">+$6,000</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-user"><div class="td-avatar">CJ</div><div><div class="td-name">Charlotte Jones</div><div class="td-email">charlotte@email.com</div></div></div></td>
+              <td><span style="color:#f0b429;font-weight:600;">Platinum</span></td>
+              <td><strong style="color:#f1f5f9;">$30,000</strong></td>
+              <td>5.0%/day</td>
+              <td style="color:#64748b;">Mar 28, 2026</td>
+              <td><span style="color:#34d399;font-weight:600;">16 days</span></td>
+              <td style="color:#34d399;">+$15,000</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-user"><div class="td-avatar">OB</div><div><div class="td-name">Olivia Brown</div><div class="td-email">olivia@email.com</div></div></div></td>
+              <td><span style="color:#94a3b8;font-weight:600;">Gold</span></td>
+              <td><strong style="color:#f1f5f9;">$8,000</strong></td>
+              <td>3.5%/day</td>
+              <td style="color:#64748b;">Apr 8, 2026</td>
+              <td><span style="color:#34d399;font-weight:600;">21 days</span></td>
+              <td style="color:#34d399;">+$2,520</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-user"><div class="td-avatar">NM</div><div><div class="td-name">Noah Miller</div><div class="td-email">noah@email.com</div></div></div></td>
+              <td><span style="color:#94a3b8;font-weight:600;">Silver</span></td>
+              <td><strong style="color:#f1f5f9;">$4,000</strong></td>
+              <td>2.5%/day</td>
+              <td style="color:#64748b;">Apr 10, 2026</td>
+              <td><span style="color:#f0b429;font-weight:600;">18 days</span></td>
+              <td style="color:#34d399;">+$700</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr>
+              <td><div class="td-user"><div class="td-avatar">MP</div><div><div class="td-name">Michael Park</div><div class="td-email">michael@email.com</div></div></div></td>
+              <td><span style="color:#64748b;font-weight:600;">Starter</span></td>
+              <td><strong style="color:#f1f5f9;">$500</strong></td>
+              <td>1.5%/day</td>
+              <td style="color:#64748b;">Apr 12, 2026</td>
+              <td><span style="color:#f0b429;font-weight:600;">15 days</span></td>
+              <td style="color:#34d399;">+$37.50</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 

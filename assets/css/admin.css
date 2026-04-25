@@ -113,7 +113,7 @@
 .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .admin-table { width: 100%; border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
 .admin-table thead th { padding: 9px 12px; font-size: 0.72rem; font-weight: 600; color: #64748b; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.07); white-space: nowrap; background: none; }
-.admin-table tbody td { padding: 11px 12px; font-size: 0.83rem; color: #e2e8f0; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; background: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+.admin-table tbody td { padding: 11px 12px; font-size: 0.83rem; color: #e2e8f0; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; background: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; white-space: nowrap; }
 .admin-table tbody tr:last-child td { border-bottom: none; }
 .admin-table tbody tr:hover td { background: rgba(255,255,255,0.02); }
 .td-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -143,7 +143,7 @@
 table.dataTable { width: 100% !important; border-collapse: collapse; }
 table.dataTable thead th { padding: 9px 12px; font-size: 0.72rem; font-weight: 600; color: #64748b; border-bottom: 1px solid rgba(255,255,255,0.07); background: none; cursor: pointer; text-align: left; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
 table.dataTable tbody tr { background: none !important; }
-table.dataTable tbody td { padding: 11px 12px; font-size: 0.83rem; color: #e2e8f0; border-bottom: 1px solid rgba(255,255,255,0.04); background: none !important; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+table.dataTable tbody td { padding: 11px 12px; font-size: 0.83rem; color: #e2e8f0; border-bottom: 1px solid rgba(255,255,255,0.04); background: none !important; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; white-space: nowrap; }
 table.dataTable tbody tr:last-child td { border-bottom: none; }
 table.dataTable tbody tr:hover td { background: rgba(255,255,255,0.02) !important; }
 
@@ -195,6 +195,17 @@ table.dataTable tbody tr:hover td { background: rgba(255,255,255,0.02) !importan
   .quick-stats { grid-template-columns: 1fr; }
   .filter-bar { flex-direction: column; align-items: stretch; }
 }
+
+/* Plan radio cards (assign plan modal) */
+.plan-radio-card {
+  display: block; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 9px; overflow: hidden;
+  transition: border-color 0.15s;
+}
+.plan-radio-card:hover { border-color: rgba(255,255,255,0.16); }
+.plan-radio-card.plan-radio-selected { border-color: #f0b429; box-shadow: 0 0 0 1px #f0b429; }
+.plan-radio-inner { padding: 11px 14px; background: rgba(255,255,255,0.02); }
 
 /* ============================================================
    Admin Auth Pages (login, forgot-password, reset-password)
